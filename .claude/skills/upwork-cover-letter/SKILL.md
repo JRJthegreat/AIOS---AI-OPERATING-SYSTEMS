@@ -456,6 +456,15 @@ with "we", never a solo end-to-end build claim.
 - **French-speaking clients (Quebec, France, etc.):** write the whole letter in French, but
   keep the "A little bit about me" paragraph in English.
 - **Never promise guaranteed financial returns** on trading or investment jobs.
+- **Invite replies and any other pre-contract ROOM message never name a messaging or social
+  platform (Nov 23 2026, Bryan S. invite: three versions blocked).** Upwork's notice: "We didn't
+  send this message because it includes a reference to another messaging platform." The letter
+  named X, Telegram, Instagram, TikTok and Shorts as the client's own publishing targets; a version
+  with no YouTube or GitHub link was still blocked, so the names are the trigger, not the links.
+  Write "your website, your social channels and your messaging channel" instead. The block is
+  shown only to the sender, and blocked messages are missing from `get_messages`. Never obfuscate
+  a name to get past the filter; repeated blocks put the account at risk. A youtu.be link in a
+  proposal-form cover letter was delivered fine (MLT, Nov 20 2026).
 - **Match technical depth to the client.** Technical posts get technical depth, non-technical
   posts get plain language.
 
