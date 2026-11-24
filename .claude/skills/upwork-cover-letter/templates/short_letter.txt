@@ -12,9 +12,9 @@ A little bit about me: I'm a top-rated AI automation engineer with hands-on expe
 
 You can also see more of my code on my GitHub: https://github.com/JRJthegreat   <- when relevant (Jude, Nov 20 2026): the post asks for a GitHub/repo/code sample, or it is a hands-on coding role; drop it otherwise
 
-Anytime I work with someone here on Upwork, I aim to build a long-term relationship. My hope isn't only to crush this project for you, but to leave you so satisfied that we keep working together on other projects that drive ROI for you, whether that's helping you make more money or finding ways to save it.   <- always, right before the call CTA (Jude, Nov 24 2026 rewrite of the Nov 5 line); light rewording OK, keep long-term relationship + more projects that drive ROI (make or save money)
+Anytime I work with someone here on Upwork, I always aim to build a long-term working relationship. My goal isn't only to crush it on this project for you, but to leave you so satisfied that we keep working together on other projects that can help you make more money or save it.   <- always, right before the call CTA (Jude, Nov 24 2026 rewrite of the Nov 5 line); VERBATIM, his own final wording the same day; do not reword
 
-I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build it, with timelines.   <- CTA part 1, the WHY (Jude, Nov 24 2026); name THEIR thing in their words, never a bare "this"
+I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {THEIR PROJECT}.   <- CTA part 1, the WHY (Jude, Nov 24 2026); VERBATIM apart from the two braces; name THEIR thing and THEIR project in their words, never a bare "this"; no "with timelines"
 
 Let me know if you're available for a short 10-15 minute call. I can even hop on a call today or tomorrow around this time, if that works for you.   <- CTA part 2, the call ask (Jude, Nov 24 2026); SUPERSEDES the Nov 4 "Let me know if you're interested in working together. Happy to work on this project or long-term..." CTA, which is gone entirely
 

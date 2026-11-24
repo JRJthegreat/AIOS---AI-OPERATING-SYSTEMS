@@ -79,17 +79,16 @@ Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs 
 - **CTA is a call ask, two short paragraphs (Jude, Nov 24 2026, SUPERSEDES the Nov 4 "Let me know
   if you're interested in working together. Happy to work on this project or long-term, whatever
   works best for you." CTA; that whole line is gone, "I don't think we should put that line
-  there").** First the why, naming THEIR thing in their words: `I'd like to get a bit more context about your {their thing}, because that will help me create a detailed step-by-step plan explaining exactly how I would build it, with timelines.`
+  there").** Both paragraphs are his exact wording, verbatim apart from the braces (he cut my "with
+  timelines"). First the why, naming THEIR thing and THEIR project in their words: `I'd like to get a bit more context about your {their thing}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {their project}.`
   Then the ask: `Let me know if you're available for a short 10-15 minute call. I can even hop on a call today or tomorrow around this time, if that works for you.`
   "Today or tomorrow around this time" is his wording and the one exception to never proposing
   call times; never name a clock time or a slot. It matches the first follow-up in
   `upwork-followups`, so letter and follow-up read as one person. The approved examples below
   still show older CTAs.
-- **Long-term paragraph, always, its own paragraph right BEFORE the CTA (Jude, Nov 24 2026 rewrite
-  of the Nov 5 line; he dictated the idea and said "you don't have to say exactly what I say", so
-  light rewording is OK):** `Anytime I work with someone here on Upwork, I aim to build a long-term relationship. My hope isn't only to crush this project for you, but to leave you so satisfied that we keep working together on other projects that drive ROI for you, whether that's helping you make more money or finding ways to save it.`
-  Keep the three beats: long-term relationship, crush this project, more projects that drive ROI
-  (make more money or save it).
+- **Long-term paragraph, always, its own paragraph right BEFORE the CTA, VERBATIM (Jude, Nov 24
+  2026; he first dictated the idea, then sent this exact wording, which replaced my draft; do not
+  reword it):** `Anytime I work with someone here on Upwork, I always aim to build a long-term working relationship. My goal isn't only to crush it on this project for you, but to leave you so satisfied that we keep working together on other projects that can help you make more money or save it.`
 - (SUPERSEDED Nov 18 2026) ~~NO success-score PS~~: every letter now ends on `PS: I have 100% Job success score here on Upwork, so you're in safe hands.` (part 6).
 - **Close is `Speak soon,` / `Jude` (Jude, Nov 4 2026, SUPERSEDES the Nov 3 `Best,` close).**
 - The success-score PS is the ONE PS, and it is the LAST line, after `Jude`. No timezone/hours PS anymore (Nov 18 2026).
