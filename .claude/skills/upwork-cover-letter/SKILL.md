@@ -62,6 +62,13 @@ Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs 
   THEIR specifics from the post ("follow up at 10 days, escalate to senior management at 21 days, then
   collect and analyze the responses", Larry); (3) say it is the same logic and what he would build for
   it. 3 to 4 sentences. A generic "same kind of work" bridge is the failure mode.
+- **The proof stops at his own build and its result. No "Your project is the same logic applied
+  to..." sentence, and no sentence spelling out what he would build for them (Jude, Nov 25 2026,
+  SharePoint system job, SUPERSEDES steps (2) and (3) above: "it's like we're assuming what the
+  clients want, and we don't know what they want. The goal of the cover letter is to get them to
+  message us back").** The proof is now 2 to 3 sentences: similar-systems claim, then the example
+  with its real result. Their specifics appear only as the short descriptors in the hook and the
+  CTA. Older examples below still show the bridge sentence; do not copy it.
 - **Never write "In the Loom I walk you through..." in the proof (Jude, Nov 19 2026, said more than
   once: "I don't like when you say in the Loom, I walk you through").** The hook already points at the
   Loom. Open the proof as: `I'm the person you're looking for. I have experience building similar
