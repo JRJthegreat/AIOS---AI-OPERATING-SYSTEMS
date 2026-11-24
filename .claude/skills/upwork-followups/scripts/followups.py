@@ -210,7 +210,7 @@ def compute(row: dict, cfg: dict, now: datetime) -> dict:
             elif nudges >= len(offsets):
                 action = f"Follow-up {nudges + 1}: still on the cards?"
             elif stage == "pre_call" and nudges == 0:
-                action = "Follow-up 1: add value"
+                action = "Follow-up 1: ask for a call"
             elif stage == "call_missed":
                 action = f"Reschedule follow-up {nudges + 1}"
             elif stage == "pre_call":

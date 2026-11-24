@@ -61,7 +61,7 @@ it"). Drafts go out unedited, so write each one as the final message. Turn sendi
 |---|---|---|
 | `client_waiting` | immediately | reply; one notification per client message |
 | `invite` | immediately | Jude answers via `upwork-cover-letter` + Loom; no draft here |
-| `pre_call` (talking, no call booked, waiting on them) | every day for 7 days after the anchor (day 1 = value-add) | then every 7 days until they reply |
+| `pre_call` (talking, no call booked, waiting on them) | every day for 7 days after the anchor (day 1 = call ask) | then every 7 days until they reply |
 | `call_booked` | 12 h before the meeting | 2 h after the meeting it turns into `post_call` by itself |
 | `call_missed` (call cancelled or no-show, no new time agreed) | every day for 7 days | then every 7 days until a new time is set |
 | `post_call` (call done, no SOW yet) | same day: "Send the SOW" (stays due until sent; chat messages don't count) | becomes `sow_sent` once sent |
@@ -140,9 +140,18 @@ project ships).
      (usually 1 to 4 short sentences). Open with the name the client knows.
    - No colon lists, no bullet points, no three-part parallel phrasing, no em dashes, no
      bracketed placeholders, no sign-off unless he uses one in that thread.
-   - `pre_call` follow-up 1 (value-add): one specific, useful point about THEIR project from the
-     job or thread (a risk, a better approach, a relevant example of his), then a soft ask for a
-     quick call on Upwork. Later ones: one short line each, varied, never the same wording twice
+   - `pre_call` follow-up 1 (call ask, never a tip): do NOT open with a technical tip, a risk or
+     a "better approach" about their project. Jude rejected that on Nov 24 2026 ("this AI like
+     style of follow up, this is what most freelancers send"). Write it the way he does: a short
+     ask for a 10-15 minute call on Upwork so he can get more context about the project, and say
+     that with it he can put together a detailed step-by-step plan for how he would build their
+     system. If his Loom is in the thread, ask whether they had a chance to watch it; thank them
+     for watching only when Jude has said they watched (a run cannot see Loom views). Nothing
+     else. His own example: "Thanks for watching the custom Loom I made for you. Are you
+     available for a short 10-15 minute call? I'd like to get more context about the project,
+     and with that I'll be able to put together a detailed step-by-step plan explaining how I
+     would build your system."
+     Later ones: one short line each, varied, never the same wording twice
      in a row ("are you still looking to get this built, or did you go another way?" in his
      words). Not "just checking in".
    - `call_missed`: offer to find a new time on Upwork; later ones ask if they still want to pick
