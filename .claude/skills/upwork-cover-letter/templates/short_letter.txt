@@ -16,7 +16,7 @@ Anytime I work with someone here on Upwork, I always aim to build a long-term wo
 
 I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {THEIR PROJECT}.   <- CTA part 1, the WHY (Jude, Nov 24 2026); VERBATIM apart from the two braces; name THEIR thing and THEIR project in their words, never a bare "this"; no "with timelines"
 
-Let me know if you're available for a short 10-15 minute call. I can hop on a call today or tomorrow around this time, if that works for you.   <- CTA part 2, the call ask (Jude, Nov 24 2026); SUPERSEDES the Nov 4 "Let me know if you're interested in working together. Happy to work on this project or long-term..." CTA, which is gone entirely
+If you're still looking for help with this, feel free to send me a message here on Upwork.   <- CTA part 2, the message ask (Jude, Nov 25 2026: "the goal is to get them to message us back"); VERBATIM; SUPERSEDES the Nov 24 call ask ("Let me know if you're available for a short 10-15 minute call. I can hop on a call..."), which now lives only in the first follow-up; never ask for a call in the letter
 
 Speak soon,
 Jude

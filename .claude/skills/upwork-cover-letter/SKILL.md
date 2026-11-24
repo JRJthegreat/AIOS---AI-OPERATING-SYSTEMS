@@ -83,6 +83,12 @@ Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs 
   engineer and B2B lead generation expert... I've implemented dozens of high-performing lead gen
   campaigns, many of which have helped clients scale to $1M+ in revenue.") The approved Nov 3 examples
   below predate this fix and lack it; add it.
+- **CTA part 2 is a MESSAGE ask, not a call ask (Jude, Nov 25 2026, SharePoint system job: "I'm not even
+  sure if we should ask for the call right away... the goal is to get them to message us back, say,
+  hey, let me shoot this guy a message"; he then said "make it standard").** Part 1 (the context + why
+  line) is unchanged. Part 2 is now, verbatim: `If you're still looking for help with this, feel free to send me a message here on Upwork.`
+  It matches how his Looms end. The call ask moved to the first follow-up (`upwork-followups`). The
+  bullet below is history for part 2 only; examples further down still show older CTAs.
 - **CTA is a call ask, two short paragraphs (Jude, Nov 24 2026, SUPERSEDES the Nov 4 "Let me know
   if you're interested in working together. Happy to work on this project or long-term, whatever
   works best for you." CTA; that whole line is gone, "I don't think we should put that line
