@@ -155,3 +155,7 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   roughly 20 job opens plus 13 saves in 4.5 hours with both runners live; the exact trigger is not
   documented (Upwork's MCP limits page lists 750 searches/day and 40 "other changes"/day). Retrying
   never helped. The digest now takes `--not-saved` so the email stops claiming saves that failed.
+- (Nov 24 2026) The block behaves like a daily quota that resets at 00:00 UTC (08:00 Taipei): test
+  saves every 30 minutes were refused from 13:25 UTC through about 23:55 UTC on Nov 23, and the first
+  one after midnight UTC (00:29) went through, as did 15 saves in a row. So once the block starts,
+  nothing clears it before 08:00 Taipei; the lever is using fewer calls per day, not waiting an hour.
