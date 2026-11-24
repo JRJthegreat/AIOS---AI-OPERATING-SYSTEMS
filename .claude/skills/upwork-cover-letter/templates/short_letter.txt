@@ -12,9 +12,11 @@ A little bit about me: I'm a top-rated AI automation engineer with hands-on expe
 
 You can also see more of my code on my GitHub: https://github.com/JRJthegreat   <- when relevant (Jude, Nov 20 2026): the post asks for a GitHub/repo/code sample, or it is a hands-on coding role; drop it otherwise
 
-Anytime I work with someone here on Upwork, I aim to keep working with them long-term. My goal isn't only to deliver this project, but to keep helping you get a real return from AI as your business grows.   <- always, right before the CTA (Jude, Nov 5 2026); light rewording OK, keep the long-term + ROI-from-AI pitch
+Anytime I work with someone here on Upwork, I aim to build a long-term relationship. My hope isn't only to crush this project for you, but to leave you so satisfied that we keep working together on other projects that drive ROI for you, whether that's helping you make more money or finding ways to save it.   <- always, right before the call CTA (Jude, Nov 24 2026 rewrite of the Nov 5 line); light rewording OK, keep long-term relationship + more projects that drive ROI (make or save money)
 
-Let me know if you're interested in working together. Happy to work on this project or long-term, whatever works best for you.   <- CTA verbatim (Jude, Nov 4 2026)
+I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build it, with timelines.   <- CTA part 1, the WHY (Jude, Nov 24 2026); name THEIR thing in their words, never a bare "this"
+
+Let me know if you're available for a short 10-15 minute call. I can even hop on a call today or tomorrow around this time, if that works for you.   <- CTA part 2, the call ask (Jude, Nov 24 2026); SUPERSEDES the Nov 4 "Let me know if you're interested in working together. Happy to work on this project or long-term..." CTA, which is gone entirely
 
 Speak soon,
 Jude
