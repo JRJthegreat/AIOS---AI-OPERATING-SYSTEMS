@@ -1,4 +1,4 @@
-Hi {FIRST_NAME}. I created a custom Loom video for you about how I would approach your {PROJECT_DESCRIPTOR} project: {LOOM_LINK}
+Hi {FIRST_NAME}. I created a custom Loom video for you about your {PROJECT_DESCRIPTOR} project: {LOOM_LINK}
 
 I just wanted to send you this Loom instead of some AI-generated proposal, because I wanted to give you something custom.
 
@@ -16,7 +16,7 @@ Anytime I work with someone here on Upwork, I always aim to build a long-term wo
 
 I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {THEIR PROJECT}.   <- CTA part 1, the WHY (Jude, Nov 24 2026); VERBATIM apart from the two braces; name THEIR thing and THEIR project in their words, never a bare "this"; no "with timelines"
 
-Let me know if you're available for a short 10-15 minute call. I can even hop on a call today or tomorrow around this time, if that works for you.   <- CTA part 2, the call ask (Jude, Nov 24 2026); SUPERSEDES the Nov 4 "Let me know if you're interested in working together. Happy to work on this project or long-term..." CTA, which is gone entirely
+Let me know if you're available for a short 10-15 minute call. I can hop on a call today or tomorrow around this time, if that works for you.   <- CTA part 2, the call ask (Jude, Nov 24 2026); SUPERSEDES the Nov 4 "Let me know if you're interested in working together. Happy to work on this project or long-term..." CTA, which is gone entirely
 
 Speak soon,
 Jude

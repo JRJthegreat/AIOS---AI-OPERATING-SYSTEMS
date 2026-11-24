@@ -81,7 +81,8 @@ Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs 
   works best for you." CTA; that whole line is gone, "I don't think we should put that line
   there").** Both paragraphs are his exact wording, verbatim apart from the braces (he cut my "with
   timelines"). First the why, naming THEIR thing and THEIR project in their words: `I'd like to get a bit more context about your {their thing}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {their project}.`
-  Then the ask: `Let me know if you're available for a short 10-15 minute call. I can even hop on a call today or tomorrow around this time, if that works for you.`
+  Then the ask: `Let me know if you're available for a short 10-15 minute call. I can hop on a call today or tomorrow around this time, if that works for you.`
+  ("I can hop", not "I can even hop": Jude cut "even" on the ChatGPT agent job, Nov 24 2026, and made it the standard.)
   "Today or tomorrow around this time" is his wording and the one exception to never proposing
   call times; never name a clock time or a slot. It matches the first follow-up in
   `upwork-followups`, so letter and follow-up read as one person. The approved examples below
@@ -158,7 +159,8 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
 
 1. **Hook**, same rules as the long form (the word `custom`, the Loom link inside Upwork's
    ~230 character preview, checked with `scripts/check_hook_length.py`). Two phrasings:
-   - `Hi {Name}. I created a custom Loom video for you about how I would approach your {specific project descriptor} project: {LOOM}`
+   - `Hi {Name}. I created a custom Loom video for you about your {specific project descriptor} project: {LOOM}`
+     (Jude, Nov 24 2026, ChatGPT agent job: he cut "how I would approach" from the hook and made this the standard. Older examples in this file still show the longer wording.)
    - `Hi {Name}. I created a custom Loom video for you, showing an example of {what it shows}: {LOOM}`
    **Default to the first, with the client's own project descriptor in it (Jude, Sep 9 2026).**
    He picked it on the Hani job even though that Loom was mostly a portfolio walkthrough, and on
