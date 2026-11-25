@@ -471,8 +471,15 @@ with "we", never a solo end-to-end build claim.
 - **Never over-explain the systems.** The Loom carries the detail.
 - **Screening questions Upwork asks in separate fields do NOT go in the letter body.** If the
   post has them, ask Jude whether he wants them folded in anyway before doing so.
-- **French-speaking clients (Quebec, France, etc.):** write the whole letter in French, but
-  keep the "A little bit about me" paragraph in English.
+- **French-speaking clients (Quebec, France, etc.):** write the WHOLE letter in French, every
+  paragraph, including the about-me (Jude, Nov 25 2026, AI API integration job: "make sure it is
+  completely french"; SUPERSEDES the old rule that kept "A little bit about me" in English). The
+  about-me opens `Un petit mot sur moi : je suis un ingénieur en automatisation IA classé Top Rated,
+  avec une expérience concrète dans {3 choses}. J'ai livré des dizaines de systèmes performants pour
+  {leur type d'entreprise}, dont beaucoup ont atteint plus d'un million de dollars de chiffre
+  d'affaires. Je maîtrise parfaitement {leurs outils}.` Job titles go in French too ("ingénieur IA
+  principal", not "lead AI engineer"). Only product names and Upwork's own labels (Top Rated, Job
+  Success Score, Loom, GitHub) stay as they are.
 - **Never promise guaranteed financial returns** on trading or investment jobs.
 - **Invite replies and any other pre-contract ROOM message never name a messaging or social
   platform (Nov 23 2026, Bryan S. invite: three versions blocked).** Upwork's notice: "We didn't
