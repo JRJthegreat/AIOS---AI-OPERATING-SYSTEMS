@@ -50,6 +50,20 @@ Optional:
 any older rule below disagrees with it, the template wins.** Jude said the old template "is not
 working anymore"; we pulled the cover letters that actually won contracts and replies (Larry, Axel,
 Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs the old template:
+- **Hook is back to the approach phrasing (Jude, Nov 26 2026, SUPERSEDES the Nov 4 "custom Loom video for
+  your {project} project" hook):** `Hi {Name}. I created a custom Loom video for you about how I would approach your {their project, in their words} project: {LOOM}`
+  Why: only 5 of his last 25 boosted proposals were opened, and "about your project" tells the client
+  nothing in the preview. The hook is only honest if the Loom opens on THEIR job, so the Loom follows
+  this plan (agreed the same day; a matching past build is NOT required):
+  1. Their problem in his words, with one detail from the post (30s).
+  2. How he would build it, 3 to 5 plain steps, with their site/post or a one-page plan diagram on screen (90s).
+  3. The one or two hard parts and what he would do about them (60s).
+  4. His nearest real build, same kind of problem, not necessarily the same thing (30s).
+  Claude can make the one-page plan diagram before he records, or a small working prototype of the core
+  piece for high-value, low-competition posts. **Vague posts:** say the most likely reading out loud
+  ("I'm assuming you mean X"), show the plan under that reading, then name the 2 or 3 questions whose
+  answers would change it; the Loom is shorter (about 2 minutes). Still check with
+  `scripts/check_hook_length.py`: the Loom link must sit inside the ~230-char preview.
 - Proof opens `I'm the person you're looking for.` (not "I'm the perfect fit for this because...").
 - **The proof is a real paragraph in the winners' shape, not a one-liner (Jude, Nov 4 2026: "that's
   not how it was before").** Another agent wrote "For one company, I built a Power Automate flow that

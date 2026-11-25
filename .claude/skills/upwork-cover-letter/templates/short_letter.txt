@@ -1,4 +1,4 @@
-Hi {FIRST_NAME}. I created a custom Loom video for you about your {PROJECT_DESCRIPTOR} project: {LOOM_LINK}
+Hi {FIRST_NAME}. I created a custom Loom video for you about how I would approach your {PROJECT_DESCRIPTOR} project: {LOOM_LINK}
 
 I just wanted to send you this Loom instead of some AI-generated proposal, because I wanted to give you something custom.
 
