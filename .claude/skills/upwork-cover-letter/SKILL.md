@@ -40,6 +40,14 @@ Required every time:
   referencing something the Loom never covers. If Jude gives a Loom link without the
   transcript or notes, ask for it and wait rather than drafting around the gap.
 
+  **Link without a transcript: pull it yourself before asking (Nov 27 2026, Chun video automation
+  job).** `curl -sL -A "Mozilla/5.0" <loom share url>` and grep the HTML for `"captions_source_url"`:
+  it is a signed `.vtt` link (unescape `&` to `&`) holding the full captions. Ask Jude only
+  when that comes back empty (captions can lag a fresh recording by a minute or two).
+- **Never reuse a Loom from another job (Jude, Nov 27 2026: "I'm not gonna send the same Loom
+  again").** "The one we used earlier" means a proof asset or example, not a Loom. No Loom for this
+  job yet means wait for it.
+
 Optional:
 - A Google Doc proposal link (from `upwork-proposal`).
 - The client's first name.
