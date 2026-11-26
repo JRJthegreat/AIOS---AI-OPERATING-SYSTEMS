@@ -6,19 +6,15 @@ Here's a quick document I created that goes into more detail on what I shared in
 
 I've also attached some screenshots of reports and dashboards I could build for you. They took me a lot of time and care to create, and I even researched your company so they're set up around your own store locations. I'd really encourage you to take a look. I do believe you'll find them valuable.   <- ONLY when mockup screens ship as Upwork attachments (Jude, Nov 5 2026); swap the company detail for what the screens really use; drop it otherwise
 
-I'm the person you're looking for. I have experience building similar systems with {THEIR TECH STACK / KIND OF SYSTEM} for other {THEIR KIND OF BUSINESS}. For example, I built {THE SYSTEM} for {WHAT KIND OF COMPANY}: {WHAT IT DOES, WITH THE REAL RESULT OR NUMBER}.   <- 2 to 3 sentences, one paragraph: the system he built and its real result, and STOP there. NEVER add "Your project is the same logic applied to..." or any sentence saying what he would build for them (Jude, Nov 25 2026: "we're assuming what the clients want, and we don't know what they want"); the letter's only job is to get a message back. NEVER "In the Loom I walk you through" (Jude, Nov 19 2026, repeated correction)
+I have experience building {THEIR KIND OF SYSTEM} before. For example, I built one for {WHAT KIND OF COMPANY} that {WHAT IT DOES}, and it has {THE REAL RESULT OR NUMBER} on its own.   <- two sentences, one example, STOP (Jude, Nov 26 2026). NEVER open with "I'm the person you're looking for" ("too much assumption"). NEVER "In the Loom I walk you through". NEVER a sentence saying what he would build for them.
 
-A little bit about me: I'm a top-rated AI automation engineer with hands-on experience building {3 THINGS THAT MATCH THEIR JOB}. I've shipped dozens of high-performing systems for {THEIR KIND OF BUSINESS}, many of which have scaled to $1M+ in revenue. I'm extremely proficient at {THEIR TOOLS AND SKILLS}.   <- always; verbatim frame from the Larry, Axel and PNDigital winners, only the braces change
+You can also see more of my code on my GitHub: https://github.com/JRJthegreat   <- ONLY when the post itself asks for a GitHub/repo/code sample; drop it otherwise
 
-You can also see more of my code on my GitHub: https://github.com/JRJthegreat   <- when relevant (Jude, Nov 20 2026): the post asks for a GitHub/repo/code sample, or it is a hands-on coding role; drop it otherwise
-
-Anytime I work with someone here on Upwork, I always aim to build a long-term working relationship. My goal isn't only to crush it on this project for you, but to leave you so satisfied that we keep working together on other projects that can help you make more money or save it.   <- always, right before the call CTA (Jude, Nov 24 2026 rewrite of the Nov 5 line); VERBATIM, his own final wording the same day; do not reword
-
-I'd like to get a bit more context about your {THEIR THING}, because that will help me create a detailed step-by-step plan explaining exactly how I would build your {THEIR PROJECT}.   <- CTA part 1, the WHY (Jude, Nov 24 2026); VERBATIM apart from the two braces; name THEIR thing and THEIR project in their words, never a bare "this"; no "with timelines"
-
-If you're still looking for help with this, feel free to send me a message here on Upwork.   <- CTA part 2, the message ask (Jude, Nov 25 2026: "the goal is to get them to message us back"); VERBATIM; SUPERSEDES the Nov 24 call ask ("Let me know if you're available for a short 10-15 minute call. I can hop on a call..."), which now lives only in the first follow-up; never ask for a call in the letter
+I think the next best step would be for us to hop on a call so I can learn more about {WHAT THEY WANT TO BUILD, IN THEIR WORDS}.   <- CTA, one sentence (Jude, Nov 26 2026; supersedes the Nov 25 message ask and the Nov 24 two-paragraph CTA); no slot, no clock time
 
 Speak soon,
 Jude
 
-PS: I have 100% Job success score here on Upwork, so you're in safe hands.   <- LAST line, EVERY letter, every client country (Jude, Nov 18 2026: "remove the timezone line from now on"); supersedes the Nov 5 hours PS and the Nov 3 no-success-score rule; never two PS lines
+PS: I have 100% Job success score here on Upwork, so you're in safe hands.   <- LAST line, EVERY letter (Jude, Nov 18 2026); never two PS lines
+
+RETIRED Nov 26 2026 ("we will go back to the shorter version"), do not add back: the "A little bit about me" paragraph, the long-term relationship paragraph, the "I'd like to get a bit more context about your..." line. Whole letter is about 110 to 130 words.

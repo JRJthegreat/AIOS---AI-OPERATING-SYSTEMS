@@ -50,6 +50,26 @@ Optional:
 any older rule below disagrees with it, the template wins.** Jude said the old template "is not
 working anymore"; we pulled the cover letters that actually won contracts and replies (Larry, Axel,
 Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs the old template:
+- **THE SHORTER VERSION IS THE STANDARD AGAIN (Jude, Nov 26 2026, Full Stack AI Developer job: a
+  ~310-word letter got "This is too long", a ~225-word cut got "we will go back to the shorter
+  version"). This bullet WINS over every bullet below it and over the older examples.** The whole
+  letter is six parts, about 110 to 130 words: hook, custom line, proof, CTA, `Speak soon,` / `Jude`,
+  success-score PS. (A doc or attachment line still rides after the custom line when one ships.)
+  - **GONE:** the "A little bit about me" paragraph, the long-term paragraph, the "I'd like to get
+    a bit more context..." line, and the GitHub line unless the post itself asks for a GitHub, repo
+    or code sample.
+  - **Proof never opens `I'm the person you're looking for.` (Jude, same day: "too much assumption,
+    I think").** His dictated shape: `I have experience building {their kind of system} before. For
+    example, I built one for {kind of company} that {what it does}, and it has {real result} on its
+    own.` Two sentences, one example, stop.
+  - **CTA is a call ask again, one sentence (Jude, same day, SUPERSEDES the Nov 25 message ask):**
+    `I think the next best step would be for us to hop on a call so I can learn more about {what
+    they want to build, in their words}.` No slot, no "today or tomorrow".
+  - Sent example: "I have experience building AI RAG assistants before. For example, I built one for
+    a tour company that was integrated with Stripe and takes card payments by itself, and it has
+    collected EUR 6,610 from 12 bookings on its own." ("integrated with Stripe" is his own wording
+    for that build.)
+  - He did not mention the custom line or the PS when dictating; keeping both is my reading.
 - **Hook is back to the approach phrasing (Jude, Nov 26 2026, SUPERSEDES the Nov 4 "custom Loom video for
   your {project} project" hook):** `Hi {Name}. I created a custom Loom video for you about how I would approach your {their project, in their words} project: {LOOM}`
   Why: only 5 of his last 25 boosted proposals were opened, and "about your project" tells the client
