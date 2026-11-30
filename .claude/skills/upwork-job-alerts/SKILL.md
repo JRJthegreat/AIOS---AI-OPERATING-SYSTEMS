@@ -31,7 +31,7 @@ Claude never computes the window or the country rule itself.
 ## Fit rules (from Jude's memory; the script already applied the hard ones)
 
 The script already dropped: outside the window, already alerted, applied, blocklisted countries,
-hourly top-of-range under $20, off-lane titles (VA, video editor, data entry, ...).
+off-lane titles (VA, video editor, data entry, ...).
 For each remaining candidate, PICK it only if all of these hold:
 
 - **Lane:** AI agents / LLM apps / Claude / RAG / voice agents; n8n, Make, Zapier, Power Automate and
@@ -46,7 +46,8 @@ For each remaining candidate, PICK it only if all of these hold:
   2026: "those are not yours to judge"). New client, tiny spend across many posts, low rating, 1-star
   reviews, people already interviewing: put the plain facts in `watch_out` (spend, rating, hire rate,
   what the low reviews said, interview count), never a verdict. The only client-side skips are
-  `totalHired` > 0 and a stated rate under $20/hr in the description.
+  `totalHired` > 0. **Posted rate is never a skip reason (Jude, Dec 1 2026: someone he knows closed a $40K job
+  first posted at $10/hr); `hourly_floor` is 0. Put a low rate in `watch_out` as a fact, nothing more.**
 - **Country unverified** (flagged by the script): judge from the name; skip anything in India,
   Pakistan, Bangladesh, Ukraine, Africa except South Africa, Latin America incl. Mexico, or Asia outside
   SG/HK/TW/MY/TH/JP/KR/CN. French overseas territories (Reunion etc.) count as France.
