@@ -151,6 +151,10 @@ project ships).
    - **No exit clause.** Never end with "or did you go another way?", "or has it been sorted?", "or is
      it on hold?", "or has the setup been fine?", "or would you rather I close it out?". Every one of
      those hands the client the no. Ask the yes question and stop.
+   - **The name must be the client's own:** their first name as it appears in the room's `from`
+     field for their messages, or how they sign. If Jude's earlier messages use a different name,
+     don't copy it; `hold` the draft with "name mismatch: thread says X, account is Y". (Nov 2026:
+     the letter and the bot's first follow-up called Haagen M. "Enguerrand"; he blocked Jude.)
    - No filler or sympathy openers ("Hope things have settled", "Either way is fine, I'd just like to
      know where things stand", "I'm still around", "Happy to help whenever"). No tip, no pitch, no
      re-describing the project. "this" or "the project" is enough; if you name it, copy the name or
