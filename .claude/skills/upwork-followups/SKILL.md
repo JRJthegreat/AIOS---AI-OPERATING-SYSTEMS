@@ -1,6 +1,6 @@
 ---
 name: upwork-followups
-description: Scan Jude's Upwork rooms and invites, work out who is waiting on whom and which follow-ups are due under his cadence, draft the due follow-ups in his voice, SEND them on Upwork automatically (through a guard that only lets queued drafts out), update the "Upwork Follow-ups" Google Sheet, and email him a digest of what went out. Runs unattended 3x a day via launchd; also run on demand when Jude asks "who do I need to follow up with" or "check my Upwork follow-ups".
+description: Scan Jude's Upwork rooms and invites, work out who is waiting on whom and which follow-ups are due under his cadence, draft the due follow-ups in his voice into the "Upwork Follow-ups" Google Sheet, email him a digest, and SEND on Upwork only the drafts he approved in the Sheet (through a guard that only lets queued drafts out). Runs unattended 3x a day via launchd; also run on demand when Jude asks "who do I need to follow up with" or "check my Upwork follow-ups".
 ---
 
 # Upwork Follow-ups
@@ -15,9 +15,14 @@ sends what `followups.py queue` approves. `scripts/followups.py` owns the Sheet,
 (what is due when), which drafts may go out, and the email HTML. Claude never computes due dates
 itself and never sends anything the queue didn't approve.
 
-**Fully automated since Nov 13 2026** (Jude: "completely automated so I don't have to think about
-it"). Drafts go out unedited, so write each one as the final message. Turn sending off with
-`"auto_send": false` in the private config; the run then falls back to drafts + digest.
+**Jude approves every follow-up (Dec 1 2026: "From now on follow ups will need to be approved by
+me").** Auto-sending ran Nov 13 to Dec 1 2026 and some sends were bad: the same "still on, or did you
+go another way?" question reworded daily, a technical-tip follow-up, a revived thread he had left
+alone, a French "tu". Now a run only drafts. Jude reads the draft in the Sheet or the digest, edits the
+**Draft** cell if he wants, and types anything in its **Approve** cell; the next run sends that Draft
+text exactly. Fresh drafts never go out in the run that wrote them. A new due point, a client reply or
+a send clears both cells. `"require_approval": false` in the private config would restore unattended
+sending; never set it without Jude asking. `"auto_send": false` stops even approved sends.
 
 ## Safety (read first, applies to every run)
 
@@ -47,7 +52,8 @@ it"). Drafts go out unedited, so write each one as the final message. Turn sendi
   (`sheet_id`, `notify_email`, `timezone` = Asia/Taipei, `exclude_clients`, `reply_only_clients`,
   `cadence_days`, `repeat_every_days`). Client names live there, not in this file.
 - Tracker: Google Sheet "Upwork Follow-ups" (id in config). Visible columns are for Jude, hidden
-  columns (from `room_id` on) are state. A non-empty **Mute** cell silences that row for good.
+  columns (from `room_id` on) are state. A non-empty **Mute** cell silences that row for good; a
+  non-empty **Approve** cell (next to Draft) lets that row's Draft text go out on the next run.
 - Scratch files: `.tmp/upwork_followups/` (classified.json, plan.json, drafts.json, holds.json,
   send_queue.json, sent.json, digest.*). `send_ledger.json` persists across runs (the guard's
   20-hour per-room memory); don't delete it.
@@ -118,6 +124,8 @@ project ships).
      message after the client's last message.
    - `nudges_sent` = Jude's messages AFTER the anchor message (the anchor itself is not a nudge).
      Count his manual follow-ups too; that is how the cadence advances when he sends one himself.
+   - Never start tracking a room whose last real client message is over 45 days old (Carl was
+     revived on Nov 27 2026 after Jude had chosen on Nov 13 to leave him alone). Old threads are his call.
    - `closed` only when the client said no, hired someone else, or the contract ended. Silence never
      closes a row (Jude's rule, Nov 13 2026: follow up until someone replies). Jude stops a row with Mute.
    - Invites: include EVERY pending invite on every run (not only new ones; `plan` closes invite
@@ -134,37 +142,37 @@ project ships).
    It prints `NEEDS_DRAFT [room ids]`. Read any of those threads you haven't read this run.
 
 5. **Draft** each NEEDS_DRAFT room into `.tmp/upwork_followups/drafts.json` as
-   `{room_id: "message text"}`. Voice rules:
-   - **Sound like Jude in that thread.** Copy his own earlier messages in the room: language (he
-     writes French with French-speaking clients), greeting ("Hi Mark," / "Hey Mark,"), length
-     (usually 1 to 4 short sentences). Open with the name the client knows.
-   - No colon lists, no bullet points, no three-part parallel phrasing, no em dashes, no
-     bracketed placeholders, no sign-off unless he uses one in that thread.
-   - `pre_call` follow-up 1 (call ask, never a tip): do NOT open with a technical tip, a risk or
-     a "better approach" about their project. Jude rejected that on Nov 24 2026 ("this AI like
-     style of follow up, this is what most freelancers send"). Write it the way he does: a short
-     ask for a 10-15 minute call on Upwork so he can get more context about the project, and say
-     that with it he can put together a detailed step-by-step plan for how he would build their
-     system. If his Loom is in the thread, ask whether they had a chance to watch it; thank them
-     for watching only when Jude has said they watched (a run cannot see Loom views). Nothing
-     else. His own example: "Thanks for watching the custom Loom I made for you. Are you
-     available for a short 10-15 minute call? I'd like to get more context about the project,
-     and with that I'll be able to put together a detailed step-by-step plan explaining how I
-     would build your system."
-     Later ones: one short line each, varied, never the same wording twice
-     in a row ("are you still looking to get this built, or did you go another way?" in his
-     words). Not "just checking in".
-   - `call_missed`: offer to find a new time on Upwork; later ones ask if they still want to pick
-     it back up. One line.
-   - `parked`: light and short ("Is the project still on the cards?"). Never pushy, never a
-     value pitch.
-   - `sow_sent`: early follow-ups ask what they thought of it, as open questions about the
-     architecture, the milestones or one specific choice in it, so the client talks back instead
-     of facing a bare yes/no. Keep the yes/no for the later ones. Short beats padded. Never lead
-     with payment or funding. Ask when they want to start only if the client called the work
-     urgent (Naseh, Nov 13 2026). And
-     never describe a deliverable as something they get up front (it reads as free work). Never
-     re-pitch what the SOW or thread already gave them, like the architecture, as if it were new.
+   `{room_id: "message text"}`. Jude approves each one, so write it as the final message. Voice
+   rules (Dec 1 2026, Jude: "your tone is not good"; he chose the one-short-line style):
+   - **Greeting line, then one short question. Nothing else.** His own nudges are the model:
+     "Hi Leo,\n\nAre you still looking to get this done?" and "Hi Gigi,\n\nAre you still looking
+     for someone to help with this?". Open with the name the client knows, copy his greeting from
+     the thread ("Hi Mark," / "Hey Mark,").
+   - **No exit clause.** Never end with "or did you go another way?", "or has it been sorted?", "or is
+     it on hold?", "or has the setup been fine?", "or would you rather I close it out?". Every one of
+     those hands the client the no. Ask the yes question and stop.
+   - No filler or sympathy openers ("Hope things have settled", "Either way is fine, I'd just like to
+     know where things stand", "I'm still around", "Happy to help whenever"). No tip, no pitch, no
+     re-describing the project. "this" or "the project" is enough; if you name it, copy the name or
+     place exactly as the thread has it (a Nov 2026 draft said "Xinhu" for a site the thread called
+     "Neihu").
+   - No colon lists, no em dashes, no bracketed placeholders, no sign-off unless he uses one in
+     that thread.
+   - French threads are fully French and use "vous" unless Jude himself used "tu" in that thread.
+   - `pre_call` follow-up 1 is the one exception to one line, and it is his own wording (Nov 24
+     2026): "Thanks for watching the custom Loom I made for you. Are you available for a short 10-15
+     minute call? I'd like to get more context about the project, and with that I'll be able to put
+     together a detailed step-by-step plan explaining how I would build your system." Thank them for
+     watching only when Jude has said they watched (a run cannot see Loom views); otherwise ask if
+     they had a chance to watch it. Never open with a technical tip, a risk or a "better approach"
+     (Jude, Nov 24: "this is what most freelancers send").
+   - Later `pre_call` and all `parked` nudges: one line in his words, e.g. "Are you still looking to
+     get this done?", "Are you still looking for someone to help with this?", "Is this still
+     something you want to get built?". Don't reuse the exact wording of his last nudge in the room.
+   - `call_missed`: one line asking if they're free for a quick call on Upwork to pick it back up.
+   - `sow_sent`: one line. Early ones: "Did you get a chance to go through the scope of work?" Later
+     ones: the plain "are you still looking to get this done?". Never lead with payment or funding,
+     never re-pitch what the SOW already gave them, never describe a deliverable as theirs up front.
    - `client_waiting`: reply to what they actually said. If it needs something only Jude knows
      (a date, a link, a number, a file), still write the best draft, then `hold` it with what's missing.
      Asking a client to pick a time is fine; Jude's day starts 3 PM Taiwan, never propose slots.
@@ -175,8 +183,10 @@ project ships).
    - Never invent results, clients or numbers. Only cite work that appears in the thread or in
      the proposal claims bank memory.
 
-6. **Send.** `python3 .claude/skills/upwork-followups/scripts/followups.py queue`
-   - Prints `SEND [room ids]` (and `HELD` lines for drafts it kept back), or `AUTO_SEND_OFF`.
+6. **Send (approved only).** `python3 .claude/skills/upwork-followups/scripts/followups.py queue`
+   - Prints `SEND [room ids]` for rows Jude approved in the Sheet, `AWAITING_APPROVAL [room ids]`
+     for drafts waiting on him (nothing to do, they're in the Sheet and digest), `HELD` lines for
+     drafts it kept back, or `AUTO_SEND_OFF`. Never send a room that isn't on the SEND line.
    - For each SEND room, in order: re-read it with `get_messages action=list_messages room_id=...
      limit=3`. If the newest story is not `expected_last_story_id` from
      `.tmp/upwork_followups/send_queue.json` and it is a client message, skip the room (they
@@ -195,7 +205,7 @@ project ships).
    only if the email went out; plain `upsert` otherwise (so the items notify next run). Always run
    it after any send, so the Sheet records what went out.
 
-9. **Report** one line: `RUN OK: <rows> tracked, <s> sent, <h> held, <n> notified` (or `RUN FAILED: <why>`).
+9. **Report** one line: `RUN OK: <rows> tracked, <s> sent, <a> awaiting approval, <h> held, <n> notified` (or `RUN FAILED: <why>`).
    In an interactive session, also list the due items with their drafts in chat.
 
 ## Email follow-ups (leads that moved to Gmail)

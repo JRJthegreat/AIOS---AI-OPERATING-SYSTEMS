@@ -14,6 +14,9 @@ Run from the REPO ROOT (token.json is resolved relative to CWD).
   python3 .claude/skills/upwork-followups/scripts/followups.py digest
   python3 .claude/skills/upwork-followups/scripts/followups.py upsert [--notified]
 
+Sending needs Jude's approval (Dec 1 2026): `queue` only sends rows whose Sheet "Approve" cell is
+filled, with the Sheet's Draft text verbatim (his edits included).
+
 Files (WORK_DIR = .tmp/upwork_followups/):
   classified.json  written by Claude: rooms it refreshed this run (see SKILL.md for the schema)
   plan.json        written by `plan`: every tracked row with cadence fields computed
@@ -58,9 +61,12 @@ DEFAULT_CONFIG = {
     "call_reminder_hours": 12,
     # Closed rows older than this many days are dropped from the Sheet.
     "prune_closed_after_days": 30,
-    # Auto-send (Jude, Nov 13 2026: fully automated). Off switch, per-run cap, and the minimum gap
-    # between two of Jude's messages in one room (replies to a waiting client are exempt).
+    # Sending switch, per-run cap, and the minimum gap between two of Jude's messages in one room
+    # (replies to a waiting client are exempt). Since Dec 1 2026 a draft only goes out once Jude has
+    # filled its Approve cell in the Sheet ("follow ups will need to be approved by me"); the queue
+    # then sends the Draft cell text exactly as he left it.
     "auto_send": True,
+    "require_approval": True,
     "max_sends_per_run": 10,
     "min_hours_between_nudges": 20,
 }
@@ -69,7 +75,7 @@ ORG_UID = "1318336437461753857"
 AUTO_SEND_STAGES = ("client_waiting",) + ("pre_call", "call_missed", "sow_sent", "parked")
 
 COLUMNS = [
-    "Due", "Action", "Client", "Company", "Job", "Stage", "Nudges sent", "Draft", "Room link",
+    "Due", "Action", "Client", "Company", "Job", "Stage", "Nudges sent", "Draft", "Approve", "Room link",
     "Client last msg", "Your last msg", "Note", "Status", "Mute",
     "room_id", "link", "anchor_at", "meeting_at", "last_client_msg_at", "last_self_msg_at",
     "last_story_id", "next_due", "due_key", "notified_key", "draft_key", "updated_at",
@@ -270,7 +276,7 @@ def sheet_rows(cfg: dict) -> list:
         rows.append({
             "room_id": rec["room_id"], "link": rec["link"], "client": rec["Client"], "company": rec["Company"],
             "job": rec["Job"], "stage": rec["Stage"], "nudges_sent": rec["Nudges sent"] or 0,
-            "draft": rec["Draft"], "note": rec["Note"], "mute": rec["Mute"],
+            "draft": rec["Draft"], "approve": rec["Approve"], "note": rec["Note"], "mute": rec["Mute"],
             "anchor_at": rec["anchor_at"], "meeting_at": rec["meeting_at"],
             "last_client_msg_at": rec["last_client_msg_at"], "last_self_msg_at": rec["last_self_msg_at"],
             "last_story_id": rec["last_story_id"], "notified_key": rec["notified_key"],
@@ -303,7 +309,7 @@ def to_sheet_row(r: dict, tz: str) -> list:
         "Due": local_str(parse_ts(r.get("next_due")), tz), "Action": r.get("action", ""),
         "Client": r.get("client", ""), "Company": r.get("company", ""), "Job": r.get("job", ""),
         "Stage": r.get("stage", ""), "Nudges sent": r.get("nudges_sent", 0), "Draft": r.get("draft", ""),
-        "Room link": link_for(r),
+        "Approve": r.get("approve", "") if r.get("draft") else "", "Room link": link_for(r),
         "Client last msg": local_str(parse_ts(r.get("last_client_msg_at")), tz),
         "Your last msg": local_str(parse_ts(r.get("last_self_msg_at")), tz),
         "Note": r.get("note", ""), "Status": r.get("status", ""), "Mute": r.get("mute", ""),
@@ -316,7 +322,7 @@ def to_sheet_row(r: dict, tz: str) -> list:
 
 def format_sheet(ws) -> None:
     widths = {"Due": 110, "Action": 230, "Client": 140, "Company": 160, "Job": 220, "Draft": 420,
-              "Room link": 160, "Note": 260}
+              "Approve": 80, "Room link": 160, "Note": 260}
     requests = [
         {"updateDimensionProperties": {
             "range": {"sheetId": ws.id, "dimension": "ROWS", "startIndex": 0},
@@ -406,8 +412,11 @@ def cmd_plan(args) -> None:
             sys.exit(f"classified.json row missing room_id: {c}")
         prev = existing.get(c["room_id"], {})
         row = {**prev, **c}
-        # Keep Jude's manual Mute and the notified marker across refreshes.
+        # Keep Jude's manual Mute, his draft edits, his approval and the notified marker across refreshes.
         row["mute"] = prev.get("mute", "")
+        row["draft"] = prev.get("draft", "")
+        row["draft_key"] = prev.get("draft_key", "")
+        row["approve"] = prev.get("approve", "")
         row["notified_key"] = prev.get("notified_key", "")
         row["updated_at"] = iso(now)
         merged[c["room_id"]] = row
@@ -423,8 +432,13 @@ def cmd_plan(args) -> None:
                  "next_due": "", "due_key": "", "action": ""}
             plan.append(r)
             continue
+        if r.get("draft") and not r.get("draft_key") and r["due_now"]:
+            r["draft_key"] = r["due_key"]  # Jude typed his own draft into an empty Draft cell
         if r.get("draft_key") != r["due_key"]:
-            r["draft"] = ""  # written for an earlier due point (or a different message): stale
+            # Written for an earlier due point (or a different message): stale, and so is its approval.
+            r["draft"], r["draft_key"] = "", ""
+        if not r.get("draft"):
+            r["approve"] = ""
         updated = parse_ts(r.get("updated_at")) or now
         if r["status"] in ("Closed", "No action") and updated < prune_before:
             continue
@@ -471,10 +485,21 @@ def cmd_queue(args) -> None:
         print("AUTO_SEND_OFF")
         return
     gap = timedelta(hours=float(cfg["min_hours_between_nudges"]))
+    need_ok = bool(cfg.get("require_approval", True))
+    awaiting = []
     for r in plan:
         rid = r["room_id"]
-        text = drafts.get(rid) or r.get("draft") or ""  # this run's draft, or one kept from an earlier run
+        if need_ok:
+            # Only the Sheet's Draft cell, as Jude approved it. This run's fresh drafts are unapproved.
+            text = r.get("draft") or ""
+        else:
+            text = drafts.get(rid) or r.get("draft") or ""  # this run's draft, or one kept from an earlier run
         if not (r["due_now"] and text and r["stage"] in AUTO_SEND_STAGES) or not rid.startswith("room_"):
+            if need_ok and r["due_now"] and drafts.get(rid) and r["stage"] in AUTO_SEND_STAGES:
+                awaiting.append(rid)
+            continue
+        if need_ok and not str(r.get("approve") or "").strip():
+            awaiting.append(rid)
             continue
         last_self = parse_ts(r.get("last_self_msg_at"))
         if rid in holds:
@@ -492,6 +517,8 @@ def cmd_queue(args) -> None:
     write_json(work_path("holds.json"), {**holds, **held})
     write_json(work_path("deferred.json"), deferred)
     print("SEND " + json.dumps(list(queue)))
+    if awaiting:
+        print("AWAITING_APPROVAL " + json.dumps(awaiting))
     for rid, why in held.items():
         print(f"HELD {rid}: {why}")
     for rid, why in deferred.items():
@@ -525,7 +552,7 @@ def cmd_mark_sent(args) -> None:
         else:
             row["nudges_sent"] = int(row.get("nudges_sent") or 0) + 1
         row.update(last_self_msg_at=iso(now), last_story_id=args.story_id, draft="", draft_key="",
-                   updated_at=iso(now))
+                   approve="", updated_at=iso(now))
         plan[i] = {**compute(row, cfg, now), "notified_key": row.get("notified_key", "")}
         sent.append({"room_id": r["room_id"], "client": r.get("client", ""), "company": r.get("company", ""),
                      "action": r.get("action", ""), "message": queue[args.room_id]["message"], "at": iso(now)})
@@ -566,14 +593,14 @@ def cmd_digest(args) -> None:
         ("Invites", [r for r in notify if r["stage"] == "invite"]),
         ("Calls", [r for r in notify if r["stage"] == "call_booked"]),
         ("Send the SOW", [r for r in notify if r["stage"] == "post_call"]),
-        ("Follow-ups due", [r for r in notify if r["stage"] in NUDGE_STAGES and r["room_id"] not in holds]),
+        ("Follow-ups to approve", [r for r in notify if r["stage"] in NUDGE_STAGES and r["room_id"] not in holds]),
     ]
     def e(value) -> str:
         return html.escape("" if value is None else str(value))
 
     parts = ['<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;max-width:680px">']
     if sent:
-        parts.append(f'<h3 style="margin:18px 0 6px">Sent automatically ({len(sent)})</h3>')
+        parts.append(f'<h3 style="margin:18px 0 6px">Sent (you approved) ({len(sent)})</h3>')
         for s_ in sent:
             who = e(s_.get("client", "")) + (f" &middot; {e(s_['company'])}" if s_.get("company") else "")
             parts.append('<div style="border-left:3px solid #2f855a;padding:6px 10px;margin:8px 0">'
@@ -608,7 +635,9 @@ def cmd_digest(args) -> None:
     sheet = f"https://docs.google.com/spreadsheets/d/{cfg['sheet_id']}" if cfg.get("sheet_id") else ""
     if sheet:
         parts.append(f'<p style="color:#666">Full queue: <a href="{sheet}">Upwork Follow-ups sheet</a>. '
-                     "Type anything in a row's Mute column to silence it.</p>")
+                     "Nothing goes out until you approve it: edit the Draft cell if you like, then type "
+                     "anything in its Approve cell, and the next run (08:00, 15:30 or 22:00) sends that text "
+                     "exactly. Type anything in a row's Mute column to silence it.</p>")
     parts.append("</div>")
 
     counts = [f"{len(sent)} sent"] if sent else []
@@ -630,13 +659,21 @@ def cmd_upsert(args) -> None:
     tz = cfg["timezone"]
     plan = read_json(work_path("plan.json"), [])
     drafts = _drafts()
-    live_mute = {r["room_id"]: r["mute"] for r in sheet_rows(cfg)}  # Jude may have muted mid-run
+    live = {r["room_id"]: r for r in sheet_rows(cfg)}  # Jude may have muted, edited or approved mid-run
     for r in plan:
-        if r["room_id"] in live_mute:
-            r["mute"] = live_mute[r["room_id"]]
-        if drafts.get(r["room_id"]):
+        lv = live.get(r["room_id"])
+        if lv:
+            r["mute"] = lv["mute"]
+            # Same draft as at the start of the run: keep his edits and approval made since.
+            if r.get("draft_key") and lv.get("draft_key") == r["draft_key"]:
+                r["draft"], r["approve"] = lv["draft"], lv["approve"]
+        if drafts.get(r["room_id"]) and not r.get("draft"):
+            # A new draft never replaces one already in the Sheet, so an approval can't attach to new text.
             r["draft"] = drafts[r["room_id"]]
             r["draft_key"] = r["due_key"]
+            r["approve"] = ""
+        if not r.get("draft"):
+            r["approve"] = ""
         if args.notified and r["notify"]:
             r["notified_key"] = r["due_key"]
             r["notify"] = False
