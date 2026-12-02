@@ -110,6 +110,12 @@ def cmd_start(args) -> None:
     if getattr(args, "cloud", False) and not os.environ.get("CLAUDE_CODE_REMOTE"):
         print("ABORT cloud run without CLAUDE_CODE_REMOTE: the cloud guard hook would be inactive")
         sys.exit(1)
+    if getattr(args, "cloud", False):
+        # Arms guard_cloud.py for the rest of this run (it ignores cloud sessions without this marker
+        # or UPWORK_JOB_ALERTS_RUN=1). Cloud containers are per-session, so it never leaks elsewhere.
+        os.makedirs(work(), exist_ok=True)
+        with open(work("cloud_run"), "w") as f:
+            f.write(now().isoformat() + "\n")
     for name in ("raw", ):
         for f in glob.glob(work(name, "*.json")):
             os.remove(f)

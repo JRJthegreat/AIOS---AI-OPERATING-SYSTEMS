@@ -127,8 +127,13 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   05:37 Taipei), each using the account's claude.ai connectors (Upwork custom connector + Gmail). The
   routine prompt carries the notify address and tells the run to use `start --cloud`. The guard is the
   repo's committed `.claude/settings.json` (matcher `mcp__.*` → `scripts/guard_cloud.py`), which only
-  enforces when `CLAUDE_CODE_REMOTE` is set. Side effect: in ANY cloud session on this repo, MCP use is
-  limited to Upwork reads/saves and Gmail sends to the pinned inbox. Routines clone GitHub, so changes
+  enforces in a cloud session (`CLAUDE_CODE_REMOTE`) that is marked as a job-alerts run: env
+  `UPWORK_JOB_ALERTS_RUN=1`, or the marker `.tmp/upwork_job_alerts/cloud_run` that `start --cloud` writes.
+  In a marked run, MCP use is limited to Upwork reads/saves and Gmail sends to the pinned inbox. Since
+  Dec 2 2026 unmarked (interactive) cloud sessions are not guarded; before that the guard blocked every
+  cloud session on this repo, e.g. reading Upwork messages. With the marker file alone, tool calls made
+  before `start --cloud` are unguarded, so set `UPWORK_JOB_ALERTS_RUN=1` on the routines' environment
+  if they have one of their own (not on an environment interactive sessions share). Routines clone GitHub, so changes
   here only reach them after a push. Debug with RemoteTrigger `list_runs` / `get_run_log`.
   When the cloud routines are live, the local launchd job is unloaded so alerts aren't doubled.
 - **Tuning:** window, floor, lanes, blocklists are all in `config.json`. There is no proposal cap (removed Nov 20 2026 with the

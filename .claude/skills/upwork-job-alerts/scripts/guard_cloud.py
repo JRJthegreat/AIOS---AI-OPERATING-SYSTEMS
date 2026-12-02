@@ -3,8 +3,11 @@
 PreToolUse hook for the CLOUD upwork-job-alerts run (wired in the repo's .claude/settings.json with
 matcher "mcp__.*", because claude.ai connector tool names differ from the local ones).
 
-Only enforces inside a cloud session (CLAUDE_CODE_REMOTE set); Jude's local interactive sessions and
-the local launchd run (which loads its own headless_settings.json) are untouched.
+Only enforces inside a cloud session (CLAUDE_CODE_REMOTE set) that is a job-alerts run, marked by either
+  - env UPWORK_JOB_ALERTS_RUN=1 (set on the routines' environment: guarded from the first tool call), or
+  - the marker file .tmp/upwork_job_alerts/cloud_run, written by `job_alerts.py start --cloud`.
+Interactive cloud sessions on this repo (no marker) are untouched, as are Jude's local sessions and the
+local launchd run (which loads its own headless_settings.json).
 
 In the cloud it allows exactly:
   - Upwork read tools: find_jobs, find_saved_jobs, get_tool_help
@@ -44,8 +47,15 @@ def check(event) -> list:
     return [f"connector {server} is not allowed in the job-alerts run"]
 
 
+def is_job_alerts_run() -> bool:
+    if os.environ.get("UPWORK_JOB_ALERTS_RUN") == "1":
+        return True
+    root = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    return os.path.exists(os.path.join(root, ".tmp", "upwork_job_alerts", "cloud_run"))
+
+
 def main() -> None:
-    if not os.environ.get("CLAUDE_CODE_REMOTE"):
+    if not os.environ.get("CLAUDE_CODE_REMOTE") or not is_job_alerts_run():
         sys.exit(0)
     try:
         problems = check(json.load(sys.stdin))
