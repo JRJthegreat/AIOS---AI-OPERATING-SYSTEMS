@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Statement of Work</title>
+<!--
+  SOW TEMPLATE: pageless PDF, built by scripts/build_sow.py
+  ============================================================
+  HOW TO USE:
+  1. Copy this file to a work folder as sow.html.
+  2. Replace ALL content between the SECTION comments with the new
+     prospect's project. Keep the components; swap the words/numbers.
+     The shipped content is a FICTIONAL example (Acme Dental, AI phone
+     receptionist). Every name, number, price and date in it is made up
+     for illustration only.
+  3. Sections are optional. Delete a whole section block if the
+     project doesn't need it (e.g. no UI means delete the wireframe).
+  4. BRANDING: this example is BRANDED with placeholders. Put the
+     member's agency name in .mark-label and their name + agency in the
+     footer. For an UNBRANDED (forwardable) SOW, use the variants noted
+     inline. Brand colour: edit the accent tokens in :root.
+  5. Fonts are injected by the build script. Never add @font-face here.
+  6. Before delivery: grep for the previous example's names/numbers.
+-->
+<style>
+  /* ============ DESIGN TOKENS ============ */
+  :root{
+    --navy-950:#0A1424;
+    --navy-900:#111F38;
+    --navy-800:#1A2B4A;
+    --blue:#2563EB;
+    --blue-deep:#1D4ED8;
+    --blue-bright:#3B82F6;
+    --sky:#EFF6FF;
+    --sky-line:#D8E6FB;
+    --ink:#131A26;
+    --slate:#5A6575;
+    --faint:#8B94A3;
+    --line:#E4E8EF;
+    --soft:#F6F8FB;
+    --green:#0E9F6E;  --green-bg:#E9F9F1;
+    --amber:#D97706;  --amber-bg:#FEF6E7;
+    --red:#DC2626;    --red-bg:#FDEEEE;
+    --white:#FFFFFF;
+    /* Brand-colour helpers (change with --blue): --ring is the light shade as R,G,B
+       numbers for the cover rings and glow; --eyebrow is a light tint readable on navy. */
+    --ring:96,165,250;
+    --eyebrow:#7FB0FA;
+  }
+  html,body{margin:0;padding:0;background:#fff;}
+  body{
+    font-family:'Inter','DejaVu Sans',sans-serif;
+    font-size:10px; line-height:1.62; color:var(--ink);
+    -weasy-hyphens:none;
+  }
+  .sg{font-family:'Space Grotesk','Inter',sans-serif;}
+  .wrap{padding:0 17mm;}
+  .keep{break-inside:avoid;}
+
+  /* ============ COVER ============ */
+  .cover{
+    position:relative; overflow:hidden; color:#fff;
+    background:linear-gradient(135deg,#0A1424 0%,#122036 55%,#1A2B4A 100%);
+    padding:44px 17mm 64px 17mm;
+  }
+  .ring{position:absolute;border-radius:999px;}
+  .r1{width:320px;height:320px;border:1.5px solid rgba(var(--ring),.26);top:-120px;right:-96px;}
+  .r2{width:236px;height:236px;border:1.5px solid rgba(var(--ring),.16);top:-78px;right:-54px;}
+  .r3{width:152px;height:152px;border:1.5px solid rgba(var(--ring),.10);top:-36px;right:-12px;}
+  .rglow{width:360px;height:360px;top:-150px;right:-120px;
+    background:radial-gradient(circle,rgba(var(--ring),.20) 0%,rgba(var(--ring),0) 62%);}
+  .rdot{width:8px;height:8px;background:var(--blue-bright);top:78px;right:198px;}
+  .cover-top{position:relative;display:flex;justify-content:space-between;align-items:center;}
+  /* Brand mark. BRANDED (default): label = the member's agency name.
+     UNBRANDED: label = CONFIDENTIAL PROPOSAL. */
+  .mark{display:flex;align-items:center;}
+  .mark-glyph{position:relative;width:22px;height:16px;margin-right:9px;}
+  .mg1,.mg2{position:absolute;width:14px;height:14px;border-radius:999px;border:1.6px solid rgb(var(--ring));top:0;}
+  .mg1{left:0;} .mg2{left:7px;border-color:rgba(var(--ring),.45);}
+  .mark-label{font-family:'Space Grotesk';font-weight:500;font-size:7.6px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase;}
+  .cover-date{font-family:'Space Grotesk';font-weight:500;font-size:7.6px;letter-spacing:2.4px;color:rgba(255,255,255,.45);text-transform:uppercase;}
+  .eyebrow{font-family:'Space Grotesk';font-weight:500;font-size:8px;letter-spacing:2.6px;text-transform:uppercase;color:var(--eyebrow);margin:46px 0 10px;}
+  h1{font-family:'Space Grotesk';font-weight:700;font-size:30px;line-height:1.14;letter-spacing:-.4px;margin:0;color:#fff;}
+  .thesis{max-width:470px;font-size:11px;line-height:1.66;color:rgba(224,234,250,.82);margin:13px 0 0;}
+  .meta{display:flex;margin-top:34px;border-top:1px solid rgba(148,183,240,.18);padding-top:13px;position:relative;}
+  .meta div{flex:1;}
+  .meta .k{font-size:6.8px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(178,199,233,.55);font-weight:600;}
+  .meta .v{font-family:'Space Grotesk';font-weight:500;font-size:9.6px;color:rgba(255,255,255,.94);margin-top:3px;}
+
+  /* ============ STAT CARDS (overlap the cover) ============ */
+  .stats{display:flex;margin:-38px 17mm 0;position:relative;}
+  .stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 13px 11px;margin-right:10px;}
+  .stat:last-child{margin-right:0;}
+  .stat .bar{width:22px;height:3px;border-radius:2px;background:var(--blue);margin-bottom:8px;}
+  .stat .k{font-size:6.8px;letter-spacing:1.6px;text-transform:uppercase;color:var(--slate);font-weight:600;}
+  .stat .v{font-family:'Space Grotesk';font-weight:700;font-size:17px;color:var(--navy-800);margin-top:3px;letter-spacing:-.2px;}
+  .stat .n{font-size:7.8px;color:var(--faint);margin-top:2px;}
+
+  /* ============ SECTIONS ============ */
+  .sec{margin-top:34px;}
+  .sec-head{display:flex;align-items:center;margin-bottom:12px;}
+  .sec-num{font-family:'Space Grotesk';font-weight:700;font-size:10.5px;color:var(--blue);letter-spacing:1px;margin-right:10px;}
+  .sec-title{font-family:'Space Grotesk';font-weight:700;font-size:16px;color:var(--navy-800);letter-spacing:-.2px;white-space:nowrap;}
+  .sec-rule{flex:1;height:1px;background:var(--line);margin-left:14px;}
+  p{margin:0 0 9px;}
+  .lead b,.body b{color:var(--navy-800);}
+
+  .chips{margin-top:11px;}
+  .chip{display:inline-block;background:var(--sky);border:1px solid var(--sky-line);color:var(--blue-deep);
+    font-weight:600;font-size:8.3px;padding:4px 9px;border-radius:999px;margin:0 5px 5px 0;}
+  .chip.solid{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .chip.ghost{background:#fff;border-color:var(--line);color:var(--slate);font-weight:500;}
+
+  /* ============ 02 FLOW ============ */
+  .flow{position:relative;margin-top:18px;}
+  .flow-line{position:absolute;top:15px;left:8.3%;right:8.3%;height:2px;
+    background:linear-gradient(90deg,var(--sky-line) 0%,var(--blue) 100%);}
+  .flow-row{display:flex;position:relative;}
+  .fstep{width:16.666%;text-align:center;}
+  .fdot{width:30px;height:30px;border-radius:999px;background:#fff;border:2px solid var(--blue);
+    color:var(--blue-deep);font-family:'Space Grotesk';font-weight:700;font-size:10.5px;line-height:26px;margin:0 auto;}
+  .fstep.last .fdot{background:var(--blue);color:#fff;}
+  .fname{font-family:'Space Grotesk';font-weight:700;font-size:8.6px;color:var(--navy-800);margin-top:7px;}
+  .fdesc{font-size:7.6px;line-height:1.45;color:var(--slate);margin-top:3px;padding:0 5px;}
+
+  /* ============ 03 TRAFFIC LIGHTS ============ */
+  .lights{display:flex;margin-top:14px;}
+  .light{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-right:10px;border-top-width:3px;border-top-style:solid;}
+  .light:last-child{margin-right:0;}
+  .light.g{border-top-color:var(--green);} .light.a{border-top-color:var(--amber);} .light.r{border-top-color:var(--red);}
+  .l-head{display:flex;align-items:center;margin-bottom:5px;}
+  .l-dot{width:9px;height:9px;border-radius:999px;margin-right:7px;}
+  .light.g .l-dot{background:var(--green);} .light.a .l-dot{background:var(--amber);} .light.r .l-dot{background:var(--red);}
+  .l-name{font-family:'Space Grotesk';font-weight:700;font-size:9.6px;color:var(--navy-800);letter-spacing:.4px;}
+  .l-text{font-size:8.4px;line-height:1.52;color:var(--slate);}
+
+  .example{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .ex-head{background:var(--soft);padding:9px 13px;border-bottom:1px solid var(--line);}
+  .ex-tag{font-family:'Space Grotesk';font-weight:500;font-size:6.8px;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue-deep);}
+  .ex-lead{font-size:8.9px;color:var(--ink);margin-top:2px;}
+  .ex-row{display:flex;align-items:center;padding:8px 13px;}
+  .ex-row + .ex-row{border-top:1px solid var(--line);}
+  .ex-clause{width:150px;font-weight:600;font-size:9px;color:var(--navy-800);}
+  .ex-why{flex:1;font-size:8.2px;color:var(--slate);padding-right:10px;}
+  .pill{display:inline-block;font-weight:700;font-size:7.4px;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;}
+  .pill.g{background:var(--green-bg);color:var(--green);}
+  .pill.a{background:var(--amber-bg);color:var(--amber);}
+  .pill.r{background:var(--red-bg);color:var(--red);}
+  .pill.b{background:var(--sky);color:var(--blue-deep);}
+  .pill.n{background:#EEF1F5;color:var(--slate);}
+
+  /* ============ 04 SCOPE MODULES ============ */
+  .mod{display:flex;margin-top:13px;}
+  .mod-n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#122036,#1A2B4A);
+    color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:10px;text-align:center;line-height:26px;margin-right:12px;}
+  .mod-body{flex:1;border-bottom:1px solid var(--line);padding-bottom:12px;}
+  .mod:last-child .mod-body{border-bottom:none;padding-bottom:2px;}
+  .mod-name{font-family:'Space Grotesk';font-weight:700;font-size:11px;color:var(--navy-800);}
+  .mod-desc{font-size:9.2px;line-height:1.6;color:var(--slate);margin-top:3px;}
+  .mod-del{font-size:8.3px;margin-top:5px;color:var(--slate);}
+  .mod-del b{font-family:'Space Grotesk';font-weight:700;font-size:7.4px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-deep);margin-right:5px;}
+
+  /* ============ 05 WIREFRAME ============ */
+  .wf{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;background:#fff;}
+  .wf-bar{height:26px;background:#F1F5F9;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;}
+  .wf-dot{width:7px;height:7px;border-radius:999px;background:#D5DBE4;margin-right:5px;}
+  .wf-url{margin-left:14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:7.2px;color:var(--faint);padding:2px 12px;}
+  .wf-body{display:flex;}
+  .wf-side{width:148px;background:#F8FAFC;border-right:1px solid var(--line);padding:12px 0 14px;}
+  .wf-nav{font-size:8.4px;color:var(--slate);padding:6px 14px;font-weight:500;}
+  .wf-nav.on{background:var(--sky);color:var(--blue-deep);font-weight:700;border-right:2px solid var(--blue);}
+  .wf-side-label{font-size:6.4px;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);padding:10px 14px 4px;font-weight:600;}
+  .wf-main{flex:1;padding:13px 15px 15px;}
+  .wf-head{display:flex;align-items:center;margin-bottom:11px;}
+  .wf-title{font-family:'Space Grotesk';font-weight:700;font-size:11.5px;color:var(--navy-800);flex:1;}
+  .wf-btn{background:var(--blue);color:#fff;font-weight:600;font-size:7.8px;padding:5px 11px;border-radius:7px;}
+  table.wft{width:100%;border-collapse:collapse;}
+  .wft th{font-size:6.8px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:0 6px 6px;border-bottom:1px solid var(--line);}
+  .wft td{font-size:8.2px;color:var(--ink);padding:7px 6px;border-bottom:1px solid #EFF2F6;vertical-align:middle;}
+  .wft tr:last-child td{border-bottom:none;}
+  .doc-name{font-weight:600;color:var(--navy-800);}
+  .fd{display:inline-block;width:7px;height:7px;border-radius:999px;margin:0 3px 0 6px;vertical-align:-1px;}
+  .fd:first-child{margin-left:0;}
+  .fd.r{background:var(--red);} .fd.a{background:var(--amber);} .fd.g{background:var(--green);}
+  .fc{font-size:7.8px;color:var(--slate);}
+  .caption{font-size:7.8px;color:var(--faint);font-style:italic;text-align:center;margin-top:8px;}
+
+  .note{margin-top:12px;background:var(--sky);border:1px solid var(--sky-line);border-left:3px solid var(--blue);
+    border-radius:8px;padding:10px 13px;font-size:9px;line-height:1.6;color:#1E3A5F;}
+
+  /* ============ 06 SECURITY PANEL ============ */
+  .panel{position:relative;overflow:hidden;border-radius:14px;color:#fff;margin-top:14px;
+    background:linear-gradient(135deg,#0A1424 0%,#16263F 100%);padding:19px 22px 13px;}
+  .p-r1{width:190px;height:190px;border:1.5px solid rgba(var(--ring),.20);top:-80px;right:-56px;}
+  .p-r2{width:130px;height:130px;border:1.5px solid rgba(var(--ring),.12);top:-50px;right:-26px;}
+  .p-title{font-family:'Space Grotesk';font-weight:700;font-size:13.5px;position:relative;}
+  .p-intro{font-size:8.8px;color:rgba(205,221,246,.75);margin-top:4px;max-width:430px;position:relative;}
+  .p-grid{display:flex;flex-wrap:wrap;margin-top:8px;position:relative;}
+  .p-item{width:50%;box-sizing:border-box;padding:9px 22px 4px 0;}
+  .p-head{display:flex;align-items:center;}
+  .p-dot{width:8px;height:8px;border-radius:999px;background:var(--blue-bright);margin-right:8px;}
+  .p-name{font-family:'Space Grotesk';font-weight:700;font-size:9.6px;color:#fff;}
+  .p-text{font-size:8.3px;line-height:1.55;color:rgba(205,221,246,.72);margin-top:3px;padding-left:16px;}
+
+  /* ============ 08 TIMELINE ============ */
+  table.tl{width:100%;border-collapse:collapse;margin-top:6px;}
+  .tl td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+  .tl tr:last-child td{border-bottom:none;}
+  .tl .c1{width:64px;}
+  .wk{display:inline-block;font-family:'Space Grotesk';font-weight:700;font-size:8.4px;color:var(--blue-deep);
+    background:var(--sky);border:1px solid var(--sky-line);padding:3px 9px;border-radius:6px;}
+  .tl .c2{width:200px;padding-right:18px;}
+  .tl-focus{font-family:'Space Grotesk';font-weight:700;font-size:10px;color:var(--navy-800);}
+  .tl-desc{font-size:8.5px;color:var(--slate);line-height:1.55;margin-top:2px;}
+  .tl .c3{font-size:8.7px;color:var(--slate);line-height:1.6;}
+  .tl .c3 b{font-family:'Space Grotesk';font-weight:700;font-size:7px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-deep);display:block;margin-bottom:2px;}
+  .assume{font-size:8.2px;color:var(--faint);margin-top:10px;line-height:1.6;}
+
+  /* ============ 09 INVESTMENT ============ */
+  .invest{display:flex;margin-top:8px;}
+  .price-card{width:232px;border:1px solid var(--line);border-radius:12px;padding:16px 16px 13px;
+    background:linear-gradient(180deg,#FBFCFE 0%,var(--sky) 100%);margin-right:12px;}
+  .pc-k{font-family:'Space Grotesk';font-weight:500;font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-deep);}
+  .pc-v{font-family:'Space Grotesk';font-weight:700;font-size:29px;color:var(--navy-800);letter-spacing:-.5px;margin-top:4px;}
+  .pc-s{font-size:8.2px;color:var(--slate);margin-top:2px;}
+  .pc-rule{height:1px;background:var(--sky-line);margin:11px 0 9px;}
+  .pc-item{display:flex;align-items:flex-start;font-size:8.5px;color:var(--ink);margin-bottom:6px;line-height:1.45;}
+  .pc-dot{width:5px;height:5px;border-radius:999px;background:var(--blue);margin:4px 8px 0 1px;}
+  .inv-right{flex:1;}
+  table.brk{width:100%;border-collapse:collapse;}
+  .brk td{padding:8px 0;border-bottom:1px solid var(--line);font-size:8.8px;vertical-align:top;}
+  .brk .b1{font-weight:600;color:var(--navy-800);width:158px;padding-right:12px;}
+  .brk .b2{color:var(--slate);padding-right:12px;font-size:8.3px;}
+  .brk .b3{width:52px;text-align:right;font-family:'Space Grotesk';font-weight:700;color:var(--navy-800);font-size:9.4px;}
+  .brk tr.total td{border-bottom:none;background:var(--soft);border-top:2px solid var(--navy-800);}
+  .brk tr.total .b1{padding-left:10px;font-family:'Space Grotesk';font-weight:700;}
+  .brk tr.total .b3{padding-right:10px;font-size:10.5px;}
+  .paybar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:12px;}
+  .pay1{width:30%;background:var(--navy-800);color:#fff;font-weight:600;font-size:8.2px;line-height:34px;padding:0 0 0 11px;}
+  .pay2{width:70%;background:var(--blue);color:#fff;font-weight:600;font-size:8.2px;line-height:34px;padding:0 0 0 11px;}
+  .pay-cap{font-size:7.9px;color:var(--faint);margin-top:6px;}
+
+  /* ============ 10 NEXT STEPS ============ */
+  .nstep{display:flex;margin-top:12px;}
+  .sn{width:22px;height:22px;border-radius:999px;background:var(--blue);color:#fff;
+    font-family:'Space Grotesk';font-weight:700;font-size:9.5px;text-align:center;line-height:22px;margin-right:11px;}
+  .ns-body{flex:1;}
+  .ns-name{font-family:'Space Grotesk';font-weight:700;font-size:10px;color:var(--navy-800);}
+  .ns-text{font-size:8.7px;color:var(--slate);margin-top:1px;line-height:1.55;}
+
+  /* ============ FOOTER ============ */
+  .footer{margin-top:42px;position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#0A1424 0%,#152540 100%);padding:17px 17mm;}
+  .f-r1{width:150px;height:150px;border:1.5px solid rgba(var(--ring),.18);bottom:-90px;right:-40px;}
+  .f-row{display:flex;justify-content:space-between;align-items:center;position:relative;}
+  .f-left{font-family:'Space Grotesk';font-weight:500;font-size:8.4px;letter-spacing:.4px;color:rgba(255,255,255,.88);}
+  .f-right{font-size:8px;color:rgba(178,199,233,.55);}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="ring rglow"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+  <div class="ring rdot"></div>
+
+  <div class="cover-top">
+    <div class="mark">
+      <div class="mark-glyph"><div class="mg1"></div><div class="mg2"></div></div>
+      <!-- BRANDED label = the member's agency name. Unbranded variant: Confidential Proposal -->
+      <div class="mark-label">[Your Agency]</div>
+    </div>
+    <div class="cover-date">October 2026</div>
+  </div>
+
+  <div class="eyebrow">Statement of Work</div>
+  <h1>AI Phone Receptionist</h1>
+  <p class="thesis">An AI receptionist that answers every call to Acme Dental, day or night, books routine
+  appointments straight into your calendar, and passes anything sensitive to your front desk with a
+  clear summary, <b style="color:#fff;">so no patient ever ends up in voicemail again.</b></p>
+
+  <div class="meta">
+    <div><div class="k">Date</div><div class="v">8 October 2026</div></div>
+    <div><div class="k">Version</div><div class="v">1.0</div></div>
+    <div><div class="k">Valid Until</div><div class="v">22 October 2026</div></div>
+    <div><div class="k">Currency</div><div class="v">USD · Fixed Price</div></div>
+  </div>
+</div>
+
+<!-- ================= STAT CARDS ================= -->
+<div class="stats">
+  <div class="stat"><div class="bar"></div><div class="k">Fixed Investment</div><div class="v">$4,000</div><div class="n">All-inclusive · no hourly billing</div></div>
+  <div class="stat"><div class="bar"></div><div class="k">Delivery</div><div class="v">4 weeks</div><div class="n">Kickoff to live phone line</div></div>
+  <div class="stat"><div class="bar"></div><div class="k">Scope</div><div class="v">5 modules</div><div class="n">First ring to booked visit</div></div>
+  <div class="stat"><div class="bar"></div><div class="k">Support</div><div class="v">30 days</div><div class="n">Post-launch, included</div></div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= 01 THE BRIEF ================= -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">The Brief</span><span class="sec-rule"></span></div>
+    <p class="lead">Your front desk is busy with patients in the chair, so calls ring out at the moments that
+    matter most: lunch, the morning rush, and every evening after 5pm. Each missed call is a patient who books
+    with the practice down the road instead, and the team spends the next morning returning voicemails.</p>
+    <p class="lead">This engagement builds an AI receptionist that picks up on the first ring, sounds friendly
+    and natural, books routine visits into <b>your</b> calendar, and hands anything it shouldn't decide to a
+    person, with your team staying in control of every rule it follows.</p>
+    <div class="chips">
+      <span class="chip">Every call answered, 24/7</span>
+      <span class="chip">Bookings straight into your calendar</span>
+      <span class="chip">Your front desk stays in control</span>
+    </div>
+  </div>
+
+  <!-- ================= 02 HOW IT WORKS ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">How It Works</span><span class="sec-rule"></span></div>
+    <div class="flow">
+      <div class="flow-line"></div>
+      <div class="flow-row">
+        <div class="fstep"><div class="fdot">1</div><div class="fname">Call comes in</div><div class="fdesc">Answered on the first ring, any hour</div></div>
+        <div class="fstep"><div class="fdot">2</div><div class="fname">Greets &amp; listens</div><div class="fdesc">A warm, natural voice in your practice's name</div></div>
+        <div class="fstep"><div class="fdot">3</div><div class="fname">Understands the need</div><div class="fdesc">Booking, question, or urgent problem</div></div>
+        <div class="fstep"><div class="fdot">4</div><div class="fname">Books or routes</div><div class="fdesc">Into your calendar, or to the right person</div></div>
+        <div class="fstep"><div class="fdot">5</div><div class="fname">Confirms by text</div><div class="fdesc">The patient gets the time in writing</div></div>
+        <div class="fstep last"><div class="fdot">6</div><div class="fname">Logged for you</div><div class="fdesc">Every call summarised on your dashboard</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 03 FEATURE SPOTLIGHT (rebuild around what the client cared about most) ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">How Every Call Is Handled</span><span class="sec-rule"></span></div>
+    <p>Every call is sorted by rules your team signs off on. Nothing is left to guesswork; each caller
+    lands in one of three lanes:</p>
+    <div class="lights">
+      <div class="light g"><div class="l-head"><span class="l-dot"></span><span class="l-name">BOOKED</span></div>
+        <div class="l-text">Cleanings, check-ups and reschedules. Booked automatically, no staff time spent.</div></div>
+      <div class="light a"><div class="l-head"><span class="l-dot"></span><span class="l-name">HAND-OFF</span></div>
+        <div class="l-text">Insurance, billing or anything unusual. Sent to your front desk with a full summary.</div></div>
+      <div class="light r"><div class="l-head"><span class="l-dot"></span><span class="l-name">URGENT</span></div>
+        <div class="l-text">Pain, swelling or a broken tooth. Put straight through to your on-call team.</div></div>
+    </div>
+    <div class="example">
+      <div class="ex-head">
+        <div class="ex-tag">Worked Example</div>
+        <div class="ex-lead">Your rule: <b>a patient in pain always reaches a person within 5 minutes.</b></div>
+      </div>
+      <div class="ex-row"><span class="ex-clause">"Can I book a cleaning?"</span><span class="ex-why">Routine visit. Booked into the next free slot and confirmed by text.</span><span class="pill g">Booked</span></div>
+      <div class="ex-row"><span class="ex-clause">"Does my plan cover crowns?"</span><span class="ex-why">Needs your team's judgement. Summary sent to the front desk.</span><span class="pill a">Hand-off</span></div>
+      <div class="ex-row"><span class="ex-clause">"I cracked a tooth, it really hurts"</span><span class="ex-why">Matches your urgent rule. Transferred to the on-call line straight away.</span><span class="pill r">Urgent</span></div>
+    </div>
+  </div>
+
+  <!-- ================= 04 SCOPE OF WORK ================= -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Scope of Work</span><span class="sec-rule"></span></div>
+
+    <div class="mod keep"><div class="mod-n">1</div><div class="mod-body">
+      <div class="mod-name">Voice Agent &amp; Call Script</div>
+      <div class="mod-desc">A natural-sounding receptionist trained on your services, opening hours, prices you're
+      happy to share, and the way your team talks to patients. Answers in your practice's name.</div>
+      <div class="mod-del"><b>Deliverable</b>A live AI receptionist on your phone line.</div>
+    </div></div>
+
+    <div class="mod keep"><div class="mod-n">2</div><div class="mod-body">
+      <div class="mod-name">Calendar Booking</div>
+      <div class="mod-desc">Checks real availability and books, moves or cancels appointments in your existing
+      online calendar, following your rules on appointment length and which slots stay reserved.</div>
+      <div class="mod-del"><b>Deliverable</b>Two-way booking connected to your calendar.</div>
+    </div></div>
+
+    <div class="mod keep"><div class="mod-n">3</div><div class="mod-body">
+      <div class="mod-name">Smart Routing &amp; Hand-off</div>
+      <div class="mod-desc">The three-lane rules from §03, written with your team and easy to adjust. Urgent calls
+      transfer live; everything else needing a person arrives as a short written summary.</div>
+      <div class="mod-del"><b>Deliverable</b>Routing rules configured and tested on real call scenarios.</div>
+    </div></div>
+
+    <div class="mod keep"><div class="mod-n">4</div><div class="mod-body">
+      <div class="mod-name">Call Dashboard &amp; Summaries</div>
+      <div class="mod-desc">A simple screen listing every call: who rang, why, what happened, and what still
+      needs your team. Recordings and transcripts one click away.</div>
+      <div class="mod-del"><b>Deliverable</b>The working dashboard shown in §05.</div>
+    </div></div>
+
+    <div class="mod keep"><div class="mod-n">5</div><div class="mod-body">
+      <div class="mod-name">Text Confirmations &amp; Reminders</div>
+      <div class="mod-desc">Every booking is confirmed by text, with a reminder the day before, cutting no-shows
+      without anyone on your team lifting a finger.</div>
+      <div class="mod-del"><b>Deliverable</b>Automatic confirmation and reminder texts on every booking.</div>
+    </div></div>
+  </div>
+
+  <!-- ================= 05 DASHBOARD PREVIEW ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Dashboard Preview</span><span class="sec-rule"></span></div>
+    <div class="wf">
+      <div class="wf-bar"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span>
+        <span class="wf-url">calls.acmedental · private dashboard</span></div>
+      <div class="wf-body">
+        <div class="wf-side">
+          <div class="wf-nav on">Today's calls</div>
+          <div class="wf-nav">Bookings</div>
+          <div class="wf-nav">Hand-offs</div>
+          <div class="wf-nav">Call rules</div>
+          <div class="wf-side-label">Needs you</div>
+          <div class="wf-nav" style="font-size:7.6px;">Maria L. · insurance…</div>
+          <div class="wf-nav" style="font-size:7.6px;">Daniel O. · billing…</div>
+        </div>
+        <div class="wf-main">
+          <div class="wf-head"><span class="wf-title">Today's calls</span><span class="wf-btn">Edit call rules</span></div>
+          <table class="wft">
+            <tr><th>Caller</th><th>Time</th><th>Reason</th><th>Outcome</th></tr>
+            <tr><td class="doc-name">Sarah K. · new patient</td><td>9:14 am</td>
+              <td class="fc">Cleaning, next week</td>
+              <td><span class="pill g">Booked</span></td></tr>
+            <tr><td class="doc-name">Tom R.</td><td>8:52 am</td>
+              <td class="fc">Cracked tooth, in pain</td>
+              <td><span class="pill r">Transferred</span></td></tr>
+            <tr><td class="doc-name">Maria L.</td><td>8:30 am</td>
+              <td class="fc">Insurance question</td>
+              <td><span class="pill a">Hand-off</span></td></tr>
+            <tr><td class="doc-name">James W.</td><td>Yesterday</td>
+              <td class="fc">Move check-up</td>
+              <td><span class="pill b">Rescheduled</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Illustrative preview. The final interface is refined with you during the build.</div>
+    <div class="note"><b>Deliberately simple.</b> One screen your front desk can read at a glance between
+    patients: what came in, what's booked, and what still needs a human. Nothing new to learn.</div>
+  </div>
+
+  <!-- ================= 06 SECURITY & GOVERNANCE ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Privacy &amp; Control</span><span class="sec-rule"></span></div>
+    <div class="panel">
+      <div class="ring p-r1"></div><div class="ring p-r2"></div>
+      <div class="p-title">Patient details stay private.</div>
+      <div class="p-intro">Patients share personal and health details on the phone, so privacy is the first
+      constraint of the build, not an afterthought.</div>
+      <div class="p-grid">
+        <div class="p-item"><div class="p-head"><span class="p-dot"></span><span class="p-name">Your accounts, your data</span></div>
+          <div class="p-text">The phone line, calendar and call records sit in accounts you own and control.</div></div>
+        <div class="p-item"><div class="p-head"><span class="p-dot"></span><span class="p-name">Approved providers only</span></div>
+          <div class="p-text">Voice and AI services chosen for healthcare use, with signed privacy agreements where required.</div></div>
+        <div class="p-item"><div class="p-head"><span class="p-dot"></span><span class="p-name">No training on patient calls</span></div>
+          <div class="p-text">Call recordings are never used to train AI models, by contract and by configuration.</div></div>
+        <div class="p-item"><div class="p-head"><span class="p-dot"></span><span class="p-name">Full call history</span></div>
+          <div class="p-text">Every call, booking and hand-off is logged, so you can always see what was said.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 07 BUILT TO EXTEND ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">Built to Extend</span><span class="sec-rule"></span></div>
+    <p>The receptionist runs on rules and a knowledge base, not hard-wired code. Phase 1 covers incoming calls;
+    adding new jobs later means switching on a new skill, not starting again.</p>
+    <div class="chips">
+      <span class="chip solid">Incoming calls · live in Phase 1</span>
+      <span class="chip ghost">Missed-call text back · later</span>
+      <span class="chip ghost">Recall &amp; check-up reminders · later</span>
+      <span class="chip ghost">Second location · later</span>
+    </div>
+    <p class="assume" style="margin-top:9px;">Out of scope for Phase 1 (available as later phases): outbound calling
+    campaigns, direct practice-management software integration, languages other than English.</p>
+  </div>
+
+  <!-- ================= 08 TIMELINE ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">Timeline</span><span class="sec-rule"></span></div>
+    <table class="tl">
+      <tr><td class="c1"><span class="wk">WEEK 1</span></td>
+        <td class="c2"><div class="tl-focus">Foundations</div><div class="tl-desc">Kickoff call, services and FAQs captured, call script drafted, phone line set up.</div></td>
+        <td class="c3"><b>You'll see</b>A test number you can ring to hear the receptionist's voice and greeting.</td></tr>
+      <tr><td class="c1"><span class="wk">WEEK 2</span></td>
+        <td class="c2"><div class="tl-focus">Booking &amp; routing</div><div class="tl-desc">Calendar connection, three-lane routing rules, live transfer for urgent calls.</div></td>
+        <td class="c3"><b>You'll see</b>Test calls that book real slots in a test calendar and route correctly.</td></tr>
+      <tr><td class="c1"><span class="wk">WEEK 3</span></td>
+        <td class="c2"><div class="tl-focus">Dashboard &amp; texts</div><div class="tl-desc">Call dashboard, summaries, confirmation and reminder texts.</div></td>
+        <td class="c3"><b>You'll see</b>The full run: call in, booking made, text sent, call logged.</td></tr>
+      <tr><td class="c1"><span class="wk">WEEK 4</span></td>
+        <td class="c2"><div class="tl-focus">Testing &amp; go-live</div><div class="tl-desc">Your team tests real scenarios, refinements, switch-over on your main line, handover.</div></td>
+        <td class="c3"><b>You'll see</b>The receptionist live on your number, plus a walkthrough for your team.</td></tr>
+    </table>
+    <div class="assume">Assumes: services, hours and booking rules supplied at kickoff · admin access to your
+    calendar and phone provider · feedback within two business days per review round.</div>
+  </div>
+
+  <!-- ================= 09 INVESTMENT ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">09</span><span class="sec-title">Investment</span><span class="sec-rule"></span></div>
+    <div class="invest">
+      <div class="price-card">
+        <div class="pc-k">Fixed Price</div>
+        <div class="pc-v">$4,000</div>
+        <div class="pc-s">USD · all-inclusive · no hourly billing</div>
+        <div class="pc-rule"></div>
+        <div class="pc-item"><span class="pc-dot"></span>All five modules in §04</div>
+        <div class="pc-item"><span class="pc-dot"></span>Go-live on your main phone line</div>
+        <div class="pc-item"><span class="pc-dot"></span>Team walkthrough &amp; handover notes</div>
+        <div class="pc-item"><span class="pc-dot"></span>30 days post-launch support &amp; tweaks</div>
+      </div>
+      <div class="inv-right">
+        <table class="brk">
+          <tr><td class="b1">Discovery &amp; call script</td><td class="b2">Services, FAQs, routing rules, voice and tone</td><td class="b3">$600</td></tr>
+          <tr><td class="b1">Receptionist build · modules 1–5</td><td class="b2">Voice agent, booking, routing, dashboard, texts</td><td class="b3">$2,800</td></tr>
+          <tr><td class="b1">Testing, go-live &amp; handover</td><td class="b2">Scenario testing, switch-over, walkthrough</td><td class="b3">$600</td></tr>
+          <tr class="total"><td class="b1">Total fixed investment</td><td class="b2"></td><td class="b3">$4,000</td></tr>
+        </table>
+        <div class="paybar">
+          <div class="pay1">30% · $1,200</div>
+          <div class="pay2">70% · $2,800 on delivery &amp; acceptance</div>
+        </div>
+        <div class="pay-cap">Deposit to commence, balance on delivery. Phone line and AI usage are billed by the
+        providers to your own accounts. Nothing is due at proposal stage; this document is valid until 22 October 2026.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 10 NEXT STEPS ================= -->
+  <div class="sec keep">
+    <div class="sec-head"><span class="sec-num">10</span><span class="sec-title">Next Steps</span><span class="sec-rule"></span></div>
+    <div class="nstep"><div class="sn">1</div><div class="ns-body">
+      <div class="ns-name">Confirm the scope</div>
+      <div class="ns-text">Reply with any changes. This document is quick to revise.</div></div></div>
+    <div class="nstep"><div class="sn">2</div><div class="ns-body">
+      <div class="ns-name">Accept the contract &amp; fund the deposit</div>
+      <div class="ns-text">The 30% deposit ($1,200) starts Week 1 the same day.</div></div></div>
+    <div class="nstep"><div class="sn">3</div><div class="ns-body">
+      <div class="ns-name">Kickoff call</div>
+      <div class="ns-text">A 45-minute session with your practice manager to capture services, hours and call rules.</div></div></div>
+    <div class="nstep"><div class="sn">4</div><div class="ns-body">
+      <div class="ns-name">Build begins</div>
+      <div class="ns-text">Progress updates at the end of every week, with a live test call at the end of Week 1.</div></div></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- ================= FOOTER ================= -->
+<!-- BRANDED footer: left = "Prepared by [Your Name], [Your Agency]".
+     Unbranded variant: left = "<Project name> · Statement of Work v1.0", no names anywhere. -->
+<div class="footer">
+  <div class="ring f-r1"></div>
+  <div class="f-row">
+    <div class="f-left">Prepared by [Your Name], [Your Agency]</div>
+    <div class="f-right">AI Phone Receptionist · SOW v1.0 · Valid until 22 October 2026</div>
+  </div>
+</div>
+
+</body>
+</html>

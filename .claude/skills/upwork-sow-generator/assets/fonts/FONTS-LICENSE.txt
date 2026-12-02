@@ -1,0 +1,6 @@
+Fonts included in this skill:
+- Inter (https://github.com/rsms/inter)
+- Space Grotesk (https://github.com/floriankarsten/space-grotesk)
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
