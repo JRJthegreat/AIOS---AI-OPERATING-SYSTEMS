@@ -60,8 +60,9 @@ was first built in the audit format and redone in this one the same day.
    from the claims bank, then the analogy that lands it, "Different object, same machine."
 4. **How I would build your system**: an optional one-paragraph stack call in plain language
    (Pediatric: "HubSpot stays, but only as your database... n8n, about $30 a month"), then 5 to 7
-   numbered steps in the client's own process terms. Optional diagram right after the stack call,
-   introduced with "Here's the whole system on one page:".
+   numbered steps in the client's own process terms. **A flowchart is ALWAYS included (Jude,
+   Nov 28 2026: "Always have a flowchart")**, right after the stack call, introduced with "Here's
+   the whole system on one page:". Technical architecture, not milestones; see the Flowchart section.
 5. **Three things to get right early**: 2 or 3 practical risks in plain words, what goes wrong and
    what the build does about it (Larry's: deliverability and tone, missing senior contacts, honest
    AI classification with a review queue). Common sense the client recognises. A real platform rule
@@ -70,17 +71,30 @@ was first built in the audit format and redone in this one the same day.
 6. **What you'll get**: 4 to 7 outcome bullets.
 7. **Timeline**: a rough sequence or honest week range (both cold winners gave one), or the
    client's own phases mirrored back, plus what you need from them to start.
+7a. **Security as a major point, when the client's data is sensitive (Jude, Dec 4 2026: "make security
+   a major point in this proposal very similar to what we did for OCTAD's proposals").** The OCTAD
+   shape (Cost Card proposal B, doc `1Xm8wOcJvhDQ6-GTRBX_Ma7HK_Sv1TEH18nsyH7R9hbc`): name it as a
+   first rule up front ("Two rules come first. Security, because ... Accuracy, because ..."), then
+   its own section of 4 or 5 numbered, concrete controls in plain words (data stays in the client's
+   own account/database, customer data separated at the database level, the AI provider never trains
+   on it, Jude's own access narrow and reviewed, the code in the client's repo), then one deliverable
+   bullet that restates it. Controls only, never a certification Jude does not hold. Reference build:
+   the Policy Intelligence doc `1Jgyqfp2h9AMqWrxVbo9DoBkNVci8szaxvcWCwr1L8yI` (tenant isolation +
+   permission-filtered retrieval + prompt-injection line for a RAG SaaS).
 8. **One more practical note**, only when it fits (Larry: Hong Kong, Jude lives in Taiwan and
    speaks Chinese, same hours; Axel: French).
-9. **Next step**: "If this approach resonates, send me a message." plus ONE small, specific free
-   next step tied to their first step (Larry: the system map for their setup plus draft copy for
-   the day-10 and day-21 emails, "free, so you can judge both the thinking and the tone before
-   committing to anything"). Not a scoping call.
-10. `Best,<br/>Rood Judeley Joseph (Jude)`.
+9. **Next step (Jude, Nov 28 2026, standing): ALWAYS a call to agree the scope.** His words: "feel
+   like everything I've outlined here, let's jump on a call so we can discuss the project further
+   and agree on the scope and stuff like that. That's what the next step should always be. Never a
+   simple 'send me this'." Write: "If everything I've outlined here feels right, let's jump on a
+   call so we can discuss the project further and agree on the scope." No "send me a message", no
+   free offer to claim, no reply-with-X ask.
+10. `Best,<br/>Jude` (Jude, Dec 1 2026: his Upwork profile name is now Jude, so the doc signs as Jude, never the full name).
 
 **What is OUT:** the "Free audit" title and opener line, the mandatory "N things I checked" audit
 section, "Signed off when" acceptance tests on every step, the mandatory technical architecture
-diagram, vendor quotes and competitor price comparisons, the scoping-call close. **What stays:**
+diagram, vendor quotes and competitor price comparisons, the "send me a message" plus free-offer
+close (replaced by the scope-call close, Nov 28 2026). **What stays:**
 600 to 1,100 words, Bricolage, no em dashes, no tables, no placeholders, `<p>&nbsp;</p>` gaps,
 clickable proof links (Jude's own only), no fee for Jude's own work (client-side tool costs are
 fine when the client asks for them, as Pediatric Works did), the claims-bank-only proof rule.
@@ -125,7 +139,7 @@ These were learned the hard way; the client cares about all of them:
 - **No em dashes, ever.** Use commas, colons, periods, or parentheses. The
   driver refuses to upload any body that contains an em dash.
 - **Font is Bricolage Grotesque.** The driver injects it; do not change it.
-- **Byline is `Rood Judeley Joseph (Jude), Upwork consultant`.** Never mention
+- **Byline is `Jude, Upwork consultant` (Jude, Dec 1 2026: "my Upwork profile now is Jude... Just write Jude"; supersedes the full-name byline).** Never mention
   NEXAM in a client deliverable.
 - **Never leave a browser tab open on the doc (Jude, Aug 28 2026: "I can see there are some
   profiles that are looking at the doc right now").** A Playwright tab left on a Google Doc keeps
@@ -134,11 +148,10 @@ These were learned the hard way; the client cares about all of them:
   check is done, every time, including the doc itself and any localhost page used to render the
   flowchart. See **Finding a stale viewer** in Gotchas for how to hunt one down after the fact.
 - **Plain language, no jargon.** Explain like a smart non-specialist is reading.
-- **The close is "send me a message" plus ONE small free next step (Nov 3 2026 reset, SUPERSEDES
-  the Sep 2 2026 scoping-call close).** Both cold-proposal winners (Larry, Axel) closed this way.
-  On Sep 2 Jude had switched to a scoping call because nobody ever claimed the free offer; the
-  offer is not what wins, so keep it small and specific, tied to their first build step, and let
-  "send me a message" do the work. Never a meeting ask in the doc.
+- **The close is a call to agree the scope (Jude, Nov 28 2026, SUPERSEDES the Nov 3 "send me a
+  message" close, and restores the Sep 2 scoping-call close).** "If everything I've outlined here
+  feels right, let's jump on a call so we can discuss the project further and agree on the scope."
+  Never a simple "send me this" or "reply with X" ask, and no free offer the client has to claim.
 - **Lead with ONE proof story, tied to the Loom.** "The system from the video, and why yours is
   the same logic": what that client needed, what Jude built, the real result, then the analogy
   ("Different object, same machine"). A second proof only if it proves something different.
@@ -435,7 +448,7 @@ How the LLM path differs from the transcript path above:
 - **Proposal only** (no cover letter), **no Google Sheet**.
 - Structure is the winning letter shape (Nov 3 2026): What you're after, the same-logic proof
   plus analogy, How I would build your system, Things to get right early, What you'll get,
-  Timeline, a "send me a message" close with one small free offer.
+  Timeline, a close that asks for a call to discuss the project and agree the scope.
 - **It cannot see the Loom, the claims bank or the web, and it cannot draw.** Its proof story is
   placeholders. For a job Jude is really sending, author the body and render with `--body-html`.
 - **The LLM still emits bracketed placeholders** (e.g. `[500+ calls/day]`) so it
@@ -447,12 +460,16 @@ How the LLM path differs from the transcript path above:
   yourself, write real numbers directly from the start. The one exception is
   `[LOOM LINK]` in cover letters, which Jude swaps after recording.
 
-## Flowchart (OPTIONAL since Nov 3 2026)
+## Flowchart (MANDATORY again since Nov 28 2026: "Always have a flowchart")
 
-Two of the three winning docs had no diagram; Pediatric Works had one simple "whole system on one
-page" view. So use a diagram when the system has several moving parts (multiple channels, a
-branch, a human step) and it genuinely saves prose, not by default. When you do use one, it still
-has to be good (Jude: "don't give me anything sloppy"). Working recipe, learned on the AI
+Every proposal doc carries one, reversing the Nov 3 "optional" call (Jude, Nov 28 2026). It is a
+technical architecture diagram of named components, placed right after the stack call, and it has
+to be good (Jude: "don't give me anything sloppy"). Worked example that met the bar on the first
+render pass: the Pay-by-Bank Network doc (title + subtitle in the image, numbered eyebrows, black
+borders and arrows, a real branch, blue on the core components, amber on the one human step,
+dashed boxes for external or later parts, a dark ledger bar; 1237px canvas / 619px displayed;
+doc `1XgKFdgO7qxq85Rlc_4_zXrzA3sAcDE_KoOt59Ifs9S0`, export it and decode the image for the layout;
+build new ones from `templates/flowchart_base.html`). Working recipe, learned on the AI
 Maintenance Coordinator proposal:
 
 **Placement (Nov 3 2026, per the Pediatric Works doc):** inside "How I would build your system",
@@ -731,6 +748,17 @@ section numbering is still correct.
   to slice the section block (from its `<h2>` to the next `<h2>`), move it, and
   renumber the heading strings. Reuse the doc's existing inline styles on any new
   markup so it visually matches.
+- **Re-uploading an exported doc drops every list bullet (Nov 20 2026, Mandarin Learning Tours
+  doc).** The export styles bullets through CSS classes, so after `update` on exported HTML the
+  `<li>` items come back as indented paragraphs with no marker (`'bullet' not in paragraph`,
+  `indentStart` 30). Restore them with the Docs API: `createParagraphBullets`, preset
+  `BULLET_DISC_CIRCLE_SQUARE`, on each such paragraph (range end = `endIndex - 1`). The same
+  export also sizes images with `style="width:..."`, so rewrite each `<img>` to `width`/`height`
+  attributes before the upload, then check the PDF.
+- **Never write `S$` (or any pair of `$` signs) in a body (Nov 21 2026).** Drive's converter reads
+  the text between two dollar signs as a LaTeX equation, so "S$0.65 on a S$50 class" came out as
+  garbled italic math in Cambria Math. Write `SGD 50` / `USD 50`. A stray Cambria Math entry in
+  `pdffonts` is the tell.
 - **`export` (text) shows lists as `* ` and shows no formatting/font.** Use
   `--html` when you need to see or edit styles.
 - **`update` keeps the same doc ID and URL**, so a link you already shared stays

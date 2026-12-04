@@ -188,7 +188,7 @@ PS: I typically work EST hours, so feel free to message me anytime.
 
 Hook variant Jude set the same day (Tom, AI technical support job): `Hi Tom. I created a custom Loom
 video for you about your ongoing AI technical support project: {LOOM}`. No name in the post means
-`Hi.`. Keep the proof to one or two sentences; he cut a "The part I want you to pay attention to in
+`Hi there.` (Jude, Dec 1 2026: "start with Hi there not just Hi"; the bare `Hi.` is retired). Keep the proof to one or two sentences; he cut a "The part I want you to pay attention to in
 the Loom is..." paragraph out of the Tom letter, so no extra paragraph between proof and CTA.
 
 **OUTPUT THE LETTER AND NOTHING ELSE (Jude, Sep 8 2026, after having to ask five times in one
@@ -249,7 +249,10 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
    "I've built this exact system before", open it on what the system actually does instead.
 1a. **Custom line, always, its own paragraph straight after the hook (Jude, Nov 3 2026, added it to
    two letters in a row):**
-   `I just wanted to send you this Loom instead of some AI-generated proposal, because I wanted to give you something custom.`
+   `I wanted to send you this Loom and give you something custom, instead of some AI-generated proposal.`
+   (Jude, Nov 30 2026, Power Apps job: reworded from "I just wanted to send you this Loom instead of some AI-generated
+   proposal, because I wanted to give you something custom", "I don't like the way it sounds". The examples above
+   still show the old wording; use this one.)
    (Emanuel variant he also approved: "I just wanted to send you something custom instead of another
    AI-generated proposal, as I'm sure you've been getting a lot of those recently.") A doc line, when
    one ships, follows it.
@@ -350,7 +353,8 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
 6. **Success-score PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Nov 18 2026:
    "remove the timezone line from now on", SUPERSEDES the hours PS below and the Nov 3 "no
    success-score PS" rule), verbatim:**
-   `PS: I have 100% Job success score here on Upwork, so you're in safe hands.`
+   `PS: I have 100% Job Success Score here on Upwork, so you're in safe hands.`
+   (Jude, Dec 1 2026, angry: "remove the top 3% freelancers... I told you to remove that line". The Nov 30 top 3% version is RETIRED; never put top 3% or Top Rated Plus in the PS, French letters included: `PS : J'ai un Job Success Score de 100 % ici sur Upwork, vous êtes donc entre de bonnes mains.`)
    **(Retired Nov 18 2026, kept for history) Hours PS, US / Canada / Europe clients only: the ONE PS and the LAST line, after `Jude`.
    Wording by client COUNTRY, not timezone (Jude, Nov 5 2026, DTC AI Integrator job, SUPERSEDES the
    Nov 3 PST/EST split):**
@@ -468,7 +472,7 @@ The order below is exact:
 10. **Sign-off.** `Best,` / `Jude`
     A bare `Jude` is right here: his Upwork **display name is now Jude** (changed Aug 2026), so
     the letter matches the profile the client is reading it on. Do not expand it to
-    `Rood Judeley Joseph (Jude)`; that byline belongs on the proposal DOC, not the letter. This
+    the full name (since Dec 1 2026 the proposal DOC signs plain `Jude` too). This
     is a real exception to `feedback_upwork_byline`, recorded there too.
     Also drop the old `Looking forward to connecting!` line: it is redundant next to the chat
     CTA in step 9.

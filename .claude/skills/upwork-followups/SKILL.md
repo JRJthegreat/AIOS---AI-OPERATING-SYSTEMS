@@ -144,6 +144,22 @@ project ships).
 5. **Draft** each NEEDS_DRAFT room into `.tmp/upwork_followups/drafts.json` as
    `{room_id: "message text"}`. Jude approves each one, so write it as the final message. Voice
    rules (Dec 1 2026, Jude: "your tone is not good"; he chose the one-short-line style):
+   - **Dec 3 2026 voice reset, SUPERSEDES the one-line rule and the no-warm-opener rule below.** Jude:
+     the one-line nudges "look like bots"; a follow-up "should look like you are really interested and
+     inquisitive about the project", and it must "dangle something" to earn the call. Read the whole
+     thread (and any call-prep doc) first. Shape, 3 to 5 sentences in two short paragraphs:
+     (1) greeting plus a warm line tied to THEIR context (Carl's ISO 27001 cert, Dr. Melnik's travels,
+     Roshan "needed to sort a few things out first", Dylan's eCommerce brand), with "I know things can
+     get busy, I completely understand" at most once; (2) genuine interest in their project plus ONE
+     concrete reason to talk: a 15 to 20 minute walkthrough of a real matching build and its result from
+     the claims bank, a proof of concept built on their own inputs, going through their requirements doc
+     together, a step-by-step look at how their system would run; (3) one curious question about their
+     project ("Which part of the business would you want Claude to take on first?", "Which sources
+     matter most to you?"). Never the inbox or spam line by default (Jude: "You don't need to keep
+     mentioning inbox. This was just an example"). Casual with informal clients (Roshan: "mate").
+     Still binding: no exit clause, client's own name, claims-bank facts only, no em dashes, no platform
+     names, no price. The Dec 3 Sheet drafts (Dylan, Carl, Michelle, Roshan, Leo, Ruoyan, Andrew and
+     Brahim, Bryan) are the reference set.
    - **Greeting line, then one short question. Nothing else.** His own nudges are the model:
      "Hi Leo,\n\nAre you still looking to get this done?" and "Hi Gigi,\n\nAre you still looking
      for someone to help with this?". Open with the name the client knows, copy his greeting from

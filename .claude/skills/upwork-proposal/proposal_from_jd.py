@@ -17,8 +17,8 @@ it with --body-html.
 Output follows the WINNING FORMAT (Nov 3 2026 reset, modelled on the Larry, Axel and
 Pediatric Works docs that actually won work): a personal letter with "What you're after",
 the same-logic proof story, "How I would build your system", "Three things to get right
-early", "What you'll get", "Timeline" and a "send me a message" close with one small free
-offer. No audit section, no acceptance tests, no "free audit" title.
+early", "What you'll get", "Timeline" and a fixed close asking for a call to discuss the
+project and agree the scope (Jude, Nov 28 2026, standing). No audit section, no acceptance tests, no "free audit" title.
 
 Auth: token.json in the CWD (Drive scope). Run from the repo root.
 
@@ -65,8 +65,7 @@ Return ONLY a JSON object with these fields:
   "steps": ["5 to 7 build steps in the client's own process terms. Each item: a short bold-worthy lead-in phrase, a period, then 1 to 3 plain sentences on what happens. Do NOT number them yourself."],
   "get_right": ["2 or 3 practical things to get right early: what goes wrong if ignored, and what the build does about it. Common sense the client recognises. No vendor quotes, no price lists, no generic caution like 'testing is key'."],
   "deliverables": ["4 to 6 'What you'll get' outcomes, one line each, in their terms."],
-  "timeline": "A rough sequence. Mirror the client's own phases if they gave them, otherwise give an honest week range, and name the two or three things you need from their side to start.",
-  "close": "Start 'If this approach resonates, send me a message.' Then offer ONE small, specific free next step tied to their first step (e.g. 'the exact system map for your setup plus draft copy for the first emails, free, so you can judge the thinking and the tone before committing'). NEVER ask for a call."
+  "timeline": "A rough sequence. Mirror the client's own phases if they gave them, otherwise give an honest week range, and name the two or three things you need from their side to start."
 }}
 
 RULES:
@@ -113,6 +112,10 @@ def _sanitize(s: str) -> str:
     return (str(s).replace("—", ", ").replace("–", "-").replace("&mdash;", ", "))
 
 
+CLOSE = ("If everything I've outlined here feels right, let's jump on a call so we can "
+         "discuss the project further and agree on the scope.")
+
+
 def build_html(p: dict, title: str) -> str:
     """Render the JSON into the house-style letter.
 
@@ -130,7 +133,7 @@ def build_html(p: dict, title: str) -> str:
     # house style: blank-line spacing between blocks via <p>&nbsp;</p>
     gap = "<p>&nbsp;</p>"
     focus = str(p.get("focus", "")).strip()
-    byline = "Rood Judeley Joseph (Jude), Upwork consultant"
+    byline = "Jude, Upwork consultant"
     if focus:
         byline += f"<br/>Focus: {cell(focus)}"
 
@@ -161,10 +164,11 @@ def build_html(p: dict, title: str) -> str:
         f"<p>{cell(p.get('timeline', ''))}</p>",
         gap,
         "<h2>Next step</h2>",
-        f"<p>{cell(p.get('close', ''))}</p>",
+        # Fixed close (Jude, Nov 28 2026, standing): always a call to agree the scope.
+        f"<p>{CLOSE}</p>",
         gap,
-        # House rule: never a bare "Jude" in a client deliverable.
-        "<p>Best,<br/>Rood Judeley Joseph (Jude)</p>",
+        # Jude, Dec 1 2026: his Upwork display name is Jude, so docs sign plain "Jude".
+        "<p>Best,<br/>Jude</p>",
     ]
     return "\n".join(parts)
 

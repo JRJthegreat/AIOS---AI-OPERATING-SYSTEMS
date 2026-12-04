@@ -59,6 +59,14 @@ Writes `dm_first_name, dm_last_name, dm_name, dm_title, dm_email, dm_source, dm_
 
 For owner-led verticals (landscaping, sports complexes) run `amf_dm_fill.py` FIRST (`--category ceo --fallback_category operations`): one call returns name+title+valid email; **misses cost 0 credits**. Hit rate ~20% on tiny companies, ~45% on mid-size. Golf has NO matching AMF category ("operations" returns the clubhouse GM, not the superintendent), so golf skips this and uses the company-emails path.
 
+**Relevance-skim BEFORE any AMF spend.** Broad Maps queries return chain stores and unrelated
+neighbors (a national "POS system supplier" sweep pulled 21 Bunnings, 11 Officeworks, fuel
+stations, PayPal; Sep 2026, Grenke POS), and `amf_dm_fill` will happily spend a credit
+verifying a CEO email at each of them. Eyeball `business_name|category|website` for the whole
+tab first, mark junk rows with a `_skip` suffix in `dm_status` (fill and verify both skip
+non-empty statuses), and only then enrich. Multi-branch chains also produce N rows on one
+domain — dedupe by root domain at the same skim, keep one.
+
 ## Healing and final polish
 - `heal_enrichment.py --tab X --apply`: finds rows with a website but ZERO extraction signals (429 storms, transient fetch failures), re-extracts, blanks their dm_ columns so verify reprocesses them. Safe to run alongside appends (writes by rownum in place).
 - `clean_polish_tab.py --tab X --min_stars 4 --exclude REGEX --apply`: drops sub-rating/unrated + late noise, sorts verified DMs to top, 18px rows. **Rewrites and reorders the tab: run ONLY when no other process is writing to that tab** (by-rownum writers would corrupt after reorder).

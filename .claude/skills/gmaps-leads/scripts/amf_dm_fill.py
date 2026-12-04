@@ -71,7 +71,10 @@ def main():
         r = r + [""] * (n_cols - len(r))
         row = {header_full[j]: r[j] for j in range(n_cols)}
         st = row.get("dm_status") or ""
-        if st.startswith("verified"):
+        # Skip any row already resolved (dm_email), skimmed out (*_skip), or touched by
+        # another pass (any status). Fill targets untouched rows only; the old
+        # verified-only skip re-spent credits on junk and already-found rows on reruns.
+        if st or (row.get("dm_email") or "").strip():
             continue
         todo.append((i + 2, row.get("business_name", ""), row.get("website", "")))
     if args.limit:
