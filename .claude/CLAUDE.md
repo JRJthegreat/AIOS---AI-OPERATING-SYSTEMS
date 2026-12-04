@@ -84,6 +84,11 @@ scripts. Claude reads the `SKILL.md`, runs the scripts in order, and fixes them 
   skills/              # one dir per skill (build-scrapers is docs-only, no SKILL.md)
   agents/              # subagents: code-reviewer, research, qa
   settings.local.json  # git push / reset --hard / clean are DENIED
+  settings.json        # committed hooks: graphify hook-guards on Bash/Grep/Read/Glob + compact;
+                       #   guard_cloud.py on every mcp__* call (enforces only when CLAUDE_CODE_REMOTE
+                       #   is set, i.e. the cloud job-alerts run; local sessions pass through)
+  plans/               # saved plan-mode plans
+graphify-out/          # knowledge graph (gitignored, rebuilt locally; see graphify below)
 .mcp.json              # MCP servers ai-ark, make, upwork (gitignored, holds keys)
 .env                   # all API keys (gitignored)
 setup_google_auth.py   # one-time Google OAuth -> token.json (gitignored)
@@ -190,6 +195,7 @@ fallback. Reference implementation: `b2b-sales-leads-indeed/scripts/find_dm.py` 
 | `design-website` | Single-page HTML mockup for a prospect (buildinamsterdam.com style). Needs `UNSPLASH_ACCESS_KEY`, which isn't in `.env`. |
 | `monday-crm` | Law-firm CRM on Monday.com: cases, leads, hearings, tasks. |
 | `build-scrapers` | Docs only, no `SKILL.md`, so not invocable: guides 00 to 07 for custom Apify scrapers plus a UK M&A pipeline guide. Read the `.md` files directly. |
+| `graphify` | Builds/queries the repo knowledge graph (`/graphify`). Use the skill before doing anything else when Jude types `/graphify`. |
 
 ## Subagents
 
@@ -246,8 +252,5 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
-
-# graphify
-- **graphify** (`.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+- graphify-out/ is gitignored: the graph is a local build, never staged or committed.
+- The `graphify` CLI is a `uv tool` install on its own Python 3.13 (`~/.local/bin/graphify`), separate from the system 3.9 the skill scripts use.
