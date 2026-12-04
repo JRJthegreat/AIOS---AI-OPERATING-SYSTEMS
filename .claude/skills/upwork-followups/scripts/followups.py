@@ -48,12 +48,13 @@ DEFAULT_CONFIG = {
     # Clients who only ever get "reply" items, never sales nudges.
     "reply_only_clients": [],
     # Days after the anchor message at which each nudge is due.
-    # Jude, Nov 13 2026: daily for 7 days while a lead is live, every 3 days once they ask for time.
-    "cadence_days": {"pre_call": [1, 2, 3, 4, 5, 6, 7], "call_missed": [1, 2, 3, 4, 5, 6, 7],
-                     "sow_sent": [1, 2, 3, 4, 5, 6, 7], "parked": [3], "post_call": [0]},
+    # Jude, Dec 4 2026: every 2 days until they reply, however long they've been quiet; weekly once
+    # they reply that they're still thinking about it (parked).
+    "cadence_days": {"pre_call": [2, 4, 6, 8, 10, 12, 14], "call_missed": [2, 4, 6, 8, 10, 12, 14],
+                     "sow_sent": [2, 4, 6, 8, 10, 12, 14], "parked": [7], "post_call": [0]},
     # Past the last offset, keep nudging every N days until the client replies (Jude's rule,
     # Nov 13 2026: never let a lead go quiet). Only a reply, a "no", or Mute ends it.
-    "repeat_every_days": {"pre_call": 7, "call_missed": 7, "sow_sent": 7, "parked": 3},
+    "repeat_every_days": {"pre_call": 2, "call_missed": 2, "sow_sent": 2, "parked": 7},
     # Hours before a booked call that the reminder fires.
     "call_reminder_hours": 12,
     # Closed rows older than this many days are dropped from the Sheet.
@@ -195,12 +196,16 @@ def compute(row: dict, cfg: dict, now: datetime) -> dict:
         last_self = parse_ts(r.get("last_self_msg_at"))
         if anchor and nudges < len(offsets):
             due = anchor + timedelta(days=offsets[nudges])
-            # A late manual nudge must not leave the next one due the same day.
             if stage != "post_call" and nudges and last_self:
+                # Never leave a longer gap after Jude's last message than the schedule's own spacing
+                # (rows nudged on an older, faster cadence would otherwise sit silent for days).
+                gap = offsets[nudges] - offsets[nudges - 1]
+                due = min(due, last_self + timedelta(days=gap))
+                # A late manual nudge must not leave the next one due the same day.
                 due = max(due, last_self + timedelta(days=1))
         elif anchor and repeat:
             # Repeats count from Jude's last message, so a long-stalled row isn't instantly due again.
-            base = max(anchor + timedelta(days=offsets[-1]), last_self or anchor)
+            base = last_self if last_self and last_self > anchor else anchor + timedelta(days=offsets[-1])
             due = base + timedelta(days=repeat)
         if due:
             if stage == "post_call":

@@ -61,16 +61,18 @@ it"). Drafts go out unedited, so write each one as the final message. Turn sendi
 |---|---|---|
 | `client_waiting` | immediately | reply; one notification per client message |
 | `invite` | immediately | Jude answers via `upwork-cover-letter` + Loom; no draft here |
-| `pre_call` (talking, no call booked, waiting on them) | every day for 7 days after the anchor (day 1 = value-add) | then every 7 days until they reply |
+| `pre_call` (talking, no call booked, waiting on them) | every 2 days after the anchor (day 2 = value-add) | keeps going every 2 days until they reply |
 | `call_booked` | 12 h before the meeting | 2 h after the meeting it turns into `post_call` by itself |
-| `call_missed` (call cancelled or no-show, no new time agreed) | every day for 7 days | then every 7 days until a new time is set |
+| `call_missed` (call cancelled or no-show, no new time agreed) | every 2 days | keeps going every 2 days until a new time is set |
 | `post_call` (call done, no SOW yet) | same day: "Send the SOW" (stays due until sent; chat messages don't count) | becomes `sow_sent` once sent |
-| `sow_sent` | every day for 7 days after the SOW | then every 7 days until they reply |
-| `parked` (client asked for time: "I'll think about it", "later", "need to sort things out") | every 3 days | every 3 days until they reply |
+| `sow_sent` | every 2 days after the SOW | keeps going every 2 days until they reply |
+| `parked` (client asked for time: "I'll think about it", "later", "need to sort things out") | every 7 days | weekly until they reply |
 | `active_contract`, `closed`, `excluded` | nothing | |
 
 **Never stop on silence** (Jude, Nov 13 2026). Past the scheduled nudges, `repeat_every_days` (config)
-keeps a row due (weekly, or every 3 days when parked) until the client replies; later nudges are one short "still on the cards?" line.
+keeps a row due (every 2 days, or weekly when parked) until the client replies; later nudges are one short "still on the cards?" line.
+**Every 2 days until they reply** (Jude, Dec 4 2026), however long the silence has run. Once a client replies
+that they're still thinking about it, the row is `parked` and slows to weekly.
 Only a reply, a clear no, or a Mute ends a row. Letting leads lapse for weeks was a past mistake.
 
 Clients in `exclude_clients` stay in the Sheet as `excluded` but never notify (dead relationships).
