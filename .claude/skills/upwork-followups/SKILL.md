@@ -116,6 +116,11 @@ project ships).
    - The client's last real message asks for time without a no ("I'll think about it", "later",
      "need to sort myself out first") → `parked`, `anchor_at` = Jude's first message after it.
      A new client message moves the row back to whatever stage fits.
+   - Exception: a client who already has the SOW and is weighing it (undecided, comparing other
+     proposals or quotes, "I'll reach out if things change") is still deciding, not parked
+     → `sow_sent` (every 2 days), `anchor_at` = Jude's first message after their reply (Jude,
+     Dec 4 2026, on a client comparing ~$1,000 quotes against his SOW). `parked` is for a
+     client who puts the project itself on hold.
    - Otherwise, waiting on the client before any call → `pre_call`, `anchor_at` = Jude's FIRST
      message after the client's last message.
    - `nudges_sent` = Jude's messages AFTER the anchor message (the anchor itself is not a nudge).
