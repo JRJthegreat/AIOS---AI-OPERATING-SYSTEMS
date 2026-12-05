@@ -83,8 +83,14 @@ inventory, copy voice, and WeasyPrint constraints live there.
    python3 <skill>/scripts/build_sow.py /home/claude/work/sow.html \
      --out "/mnt/user-data/outputs/SOW_<ClientOrProject>_<YYYY-MM-DD>.pdf"
    ```
-   Default mode is pageless. Use `--mode a4` **only** if the member or the client explicitly
-   needs a printable version. Pageless is the delivery standard.
+   Default mode is pageless, the delivery standard for reading on screen. **A pageless PDF
+   cannot be printed** (one tall page), so when the client prints (Dec 2026: a US client asked
+   for a resend because he could not print it), build a printable copy too: `--mode letter`
+   for US/Canada clients, `--mode a4` elsewhere. Both add print margins.
+   For printable builds, put `pb` on the `sec` that should start each new page (e.g.
+   `<div class="sec keep pb">`) so every page opens on a section header; `pb` is ignored in
+   pageless mode. View every page and move `pb` or tighten spacing until no page is left
+   mostly empty and the footer doesn't spill onto its own page.
 
 ### Step 3: Visual QA (mandatory)
 
