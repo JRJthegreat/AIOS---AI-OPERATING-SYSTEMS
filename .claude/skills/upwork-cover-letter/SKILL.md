@@ -350,7 +350,11 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
    CURRENT FORMAT block at the top of this section).
 4. **(Removed Nov 3 2026.)** No success-score PS. None of the winning letters had it.
 5. **Close: `Speak soon,` / `Jude` (Nov 4 2026, supersedes the Nov 3 `Best,` close).**
-6. **Success-score PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Nov 18 2026:
+6. **US-hours PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Dec 9 2026: "now
+   we need to change the PS line to the fact that I work US hours", SUPERSEDES the success-score PS
+   below), verbatim:** `PS: I typically work US hours, so feel free to message me anytime.`
+   French letters: `PS : Je travaille généralement aux heures américaines, n'hésitez donc pas à m'écrire à tout moment.`
+   History, retired Dec 9 2026: **Success-score PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Nov 18 2026:
    "remove the timezone line from now on", SUPERSEDES the hours PS below and the Nov 3 "no
    success-score PS" rule), verbatim:**
    `PS: I have 100% Job Success Score here on Upwork, so you're in safe hands.`
