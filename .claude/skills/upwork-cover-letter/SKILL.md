@@ -83,7 +83,7 @@ Ted, PNDigital) and rebuilt the letter around what they shared. What changed vs 
   - Sent example: "I have experience building AI RAG assistants before. For example, I built one for
     a tour company that was integrated with Stripe and takes card payments by itself, and it has
     collected EUR 6,610 from 12 bookings on its own." ("integrated with Stripe" is his own wording
-    for that build.)
+    for that build.) Figure superseded Dec 10 2026: use **EUR 6,120 from 11 bookings** (one was later refunded).
   - He did not mention the custom line or the PS when dictating; keeping both is my reading.
 - **Hook is back to the approach phrasing (Jude, Nov 26 2026, SUPERSEDES the Nov 4 "custom Loom video for
   your {project} project" hook):** `Hi {Name}. I created a custom Loom video for you about how I would approach your {their project, in their words} project: {LOOM}`
