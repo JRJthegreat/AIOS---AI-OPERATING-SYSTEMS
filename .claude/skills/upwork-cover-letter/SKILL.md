@@ -54,6 +54,13 @@ Optional:
 
 ## Short form (the DEFAULT, Jude, Sep 8 2026)
 
+**Dec 10 2026 (Jude, ORCHID task portal job, "make it standard for every letter"): every letter carries a
+JSS paragraph straight after the proof:** `I also have a 100% Job Success Score here on Upwork, because I always go
+above and beyond to make sure my clients are satisfied. I've attached examples of similar projects and 5-star reviews
+I've gotten from clients, highlighted below in this proposal.` The proof itself is now `I have experience building
+{their kind of system} here on Upwork before. In my Loom, I show you a real example of {the build the Loom shows}.`
+See `templates/short_letter.txt`. The PS stays the US-hours line.
+
 **CURRENT FORMAT: the Nov 3 2026 reset. `templates/short_letter.txt` is the source of truth; where
 any older rule below disagrees with it, the template wins.** Jude said the old template "is not
 working anymore"; we pulled the cover letters that actually won contracts and replies (Larry, Axel,
