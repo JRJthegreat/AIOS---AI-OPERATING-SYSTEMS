@@ -59,8 +59,9 @@ Apify actors pin their own. Validate a change by running the script on a small s
 
 ## LLM provider (IMPORTANT)
 
-Use **Azure OpenAI**, not Anthropic: `ANTHROPIC_API_KEY` in `.env` is expired (401, rechecked
-Oct 6 2026). Env vars:
+Default to **Azure OpenAI**. `ANTHROPIC_API_KEY` in `.env` was dead until Dec 10 2026, when it was replaced
+with the working key from the GTM Playbook repo's `.claude/.env` (verified 200). Existing lanes stay on Azure;
+Anthropic is used only where Jude asks for it (first use: the portfolio chatbot demo). Env vars:
 
 - `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`
 - `AZURE_OPENAI_DEPLOYMENT` = `gpt-5.1`, for quality/one-shot work (`proposal_from_jd.py`)
@@ -71,7 +72,7 @@ thread pool (the reference takes `--workers`, default 5; the scrape-leads Azure 
 `MAX_WORKERS = 10`). Reference implementation: `gmaps-leads/scripts/extract_website_contacts.py`.
 Don't reintroduce Anthropic calls without asking.
 
-**Still on the dead key** (port to Azure before running): `casualize-names`, `classify-leads`,
+**Written for the old dead key** (the key works again since Dec 10 2026; test before running, or port to Azure): `casualize-names`, `classify-leads`,
 `instantly-autoreply`, and `scrape-leads`'s `classify_leads_llm.py` + `generate_email_variables.py`.
 
 ## Architecture
