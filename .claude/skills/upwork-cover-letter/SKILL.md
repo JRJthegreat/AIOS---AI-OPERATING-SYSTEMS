@@ -361,6 +361,10 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
    we need to change the PS line to the fact that I work US hours", SUPERSEDES the success-score PS
    below), verbatim:** `PS: I typically work US hours, so feel free to message me anytime.`
    French letters: `PS : Je travaille généralement aux heures américaines, n'hésitez donc pas à m'écrire à tout moment.`
+   **Non-US clients get the hours line for THEIR region (Jude, Dec 10 2026, Ascend Skin job, client in France: "that
+   client is not from the US").** Europe (incl. UK): `PS: I'm usually available around Europe hours, so feel free to message
+   me anytime.` (true: his 3PM Taiwan start is 8AM Paris). Canada: `PS: I typically work Eastern time, so feel free to
+   message me anytime.` Read the country off the `find_jobs` result (timezone field as a fallback).
    History, retired Dec 9 2026: **Success-score PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Nov 18 2026:
    "remove the timezone line from now on", SUPERSEDES the hours PS below and the Nov 3 "no
    success-score PS" rule), verbatim:**
