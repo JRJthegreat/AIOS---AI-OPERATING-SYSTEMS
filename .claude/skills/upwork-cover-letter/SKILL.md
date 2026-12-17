@@ -54,6 +54,8 @@ Optional:
 
 ## Short form (the DEFAULT, Jude, Sep 8 2026)
 
+**Dec 18 2026 (Jude, AI agent MVP job, after cutting both from two letters in a row: "remove the PS and JSS lines from now on"): NO JSS paragraph and NO PS of any kind (US hours, Europe hours, JSS). The letter ends on `Speak soon,` / `Jude`. This SUPERSEDES the Dec 10 JSS paragraph below and part 6 (US-hours PS).**
+
 **Dec 10 2026 (Jude, ORCHID task portal job, "make it standard for every letter"): every letter carries a
 JSS paragraph straight after the proof:** `I also have a 100% Job Success Score here on Upwork, because I always go
 above and beyond to make sure my clients are satisfied. I've attached examples of similar projects and 5-star reviews
@@ -357,7 +359,7 @@ Template lives at `templates/short_letter.txt`. These parts, nothing else (1b on
    CURRENT FORMAT block at the top of this section).
 4. **(Removed Nov 3 2026.)** No success-score PS. None of the winning letters had it.
 5. **Close: `Speak soon,` / `Jude` (Nov 4 2026, supersedes the Nov 3 `Best,` close).**
-6. **US-hours PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Dec 9 2026: "now
+6. **(RETIRED Dec 18 2026: no PS at all, see the top of the short form section.) US-hours PS, EVERY letter, the ONE PS and the LAST line, after `Jude` (Jude, Dec 9 2026: "now
    we need to change the PS line to the fact that I work US hours", SUPERSEDES the success-score PS
    below), verbatim:** `PS: I typically work US hours, so feel free to message me anytime.`
    French letters: `PS : Je travaille généralement aux heures américaines, n'hésitez donc pas à m'écrire à tout moment.`
