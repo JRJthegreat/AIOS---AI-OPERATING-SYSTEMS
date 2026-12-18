@@ -56,6 +56,8 @@ Optional:
 
 **Dec 18 2026 (Jude, AI agent MVP job, after cutting both from two letters in a row: "remove the PS and JSS lines from now on"): NO JSS paragraph and NO PS of any kind (US hours, Europe hours, JSS). The letter ends on `Speak soon,` / `Jude`. This SUPERSEDES the Dec 10 JSS paragraph below and part 6 (US-hours PS).**
 
+**Dec 18 2026, same job (Jude: "Don't mention that I have an experience line. I told you that multiple times"): NO experience/proof line at all, and the CTA never opens "I'd love to work with you". The letter is hook, custom line, (doc/attachment line), CTA starting `Send me a message here on Upwork so we can hop on a quick call and discuss your project in more detail.`, close. Every proof rule below is history.**
+
 **Dec 10 2026 (Jude, ORCHID task portal job, "make it standard for every letter"): every letter carries a
 JSS paragraph straight after the proof:** `I also have a 100% Job Success Score here on Upwork, because I always go
 above and beyond to make sure my clients are satisfied. I've attached examples of similar projects and 5-star reviews
