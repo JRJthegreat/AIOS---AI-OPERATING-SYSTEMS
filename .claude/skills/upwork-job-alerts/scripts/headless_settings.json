@@ -9,15 +9,6 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/upwork-job-alerts/scripts/guard_email.py\""
           }
         ]
-      },
-      {
-        "matcher": "mcp__upwork__upwork__save_job",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/upwork-job-alerts/scripts/guard_save.py\""
-          }
-        ]
       }
     ]
   }

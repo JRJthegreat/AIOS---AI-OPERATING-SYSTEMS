@@ -9,10 +9,10 @@ HTML, and the recipient pin.
   job_alerts.py start [--window-min N]      clear last run's scratch, fix this run's window (run.json),
                                             print the lanes. The first run of the day is a catch-up.
   job_alerts.py filter                      merge .tmp/upwork_job_alerts/raw/*.json -> candidates.json
-  job_alerts.py digest --to ADDRESS [--not-saved ID ...] [--no-dedupe]
-                                            picks.json + candidates.json -> digest.json (email payload);
-                                            --not-saved lists picks whose save_job call failed;
-                                            --no-dedupe marks older picks as possible repeats
+                                            and drop every job in sent.json (already emailed)
+                                            (--sent-unread: the sent alerts could not be read, so drop
+                                            the part of the window the previous run already covered)
+  job_alerts.py digest --to ADDRESS         picks.json + candidates.json -> digest.json (email payload)
   job_alerts.py error --to ADDRESS "msg"    digest.json for a failed run (Upwork unreachable, etc.)
   job_alerts.py record                      add this run's picks to seen.json (local runs only)
   job_alerts.py wait SECONDS                sleep (max 60) after a find_jobs rate-limit error
@@ -116,6 +116,11 @@ def hired_out(job) -> bool:
     return hired >= max(wanted, 1)
 
 
+def sent_ids() -> set:
+    """Job ids in sent.json: links (or bare ids) copied from the alert emails already sent."""
+    return {m for x in load(work("sent.json"), []) for m in re.findall(r"(?<!\d)(?:02)?(\d{19})(?!\d)", str(x))}
+
+
 def run_window(start: datetime, window_min=None):
     """(cutoff, is_catch_up) for a run starting at `start` (UTC).
 
@@ -149,7 +154,7 @@ def cmd_start(args) -> None:
     for name in ("raw", ):
         for f in glob.glob(work(name, "*.json")):
             os.remove(f)
-    for f in ("candidates.json", "picks.json", "digest.json", "run.json"):
+    for f in ("candidates.json", "picks.json", "digest.json", "run.json", "sent.json"):
         p = work(f)
         if os.path.exists(p):
             os.remove(p)
@@ -166,6 +171,9 @@ def cmd_start(args) -> None:
     for lane in lanes:
         print(f"LANE {lane['name']} action={lane.get('action', 'search')} "
               f"params={json.dumps(lane['params'], ensure_ascii=False)}")
+    if getattr(args, "cloud", False):
+        # Cloud runs keep no files, so the alert emails already sent are the record of what Jude has seen.
+        print(f"SENT_CHECK read alert emails sent after {stamp}: query={json.dumps(CONFIG['sent_query'])}")
     print(f"SCRATCH {work()}")
 
 
@@ -174,7 +182,9 @@ def cmd_filter(args) -> None:
     cutoff = parse_ts(load(work("run.json"), {}).get("cutoff"))
     if cutoff is None:
         sys.exit("no run.json: run `job_alerts.py start` first")
-    seen = set(load(work("seen.json"), {}).keys())
+    if args.sent_unread:
+        cutoff += timedelta(minutes=CONFIG["overlap_min"])
+    seen = set(load(work("seen.json"), {}).keys()) | sent_ids()
     jobs = {}
     for path in sorted(glob.glob(work("raw", "*.json"))):
         data = load(path, {})
@@ -261,8 +271,7 @@ def cmd_digest(args) -> None:
         sys.exit("refusing: --to does not match the pinned notify address")
     cands = {c["id"]: c for c in load(work("candidates.json"), [])}
     picks = load(work("picks.json"), [])
-    unsaved = {x.strip() for raw in (args.not_saved or []) for x in str(raw).split(",") if x.strip()}
-    rows, plain, missed = [], [], 0
+    rows, plain = [], []
     for p in picks:
         c = cands.get(str(p.get("id")))
         if not c:
@@ -273,44 +282,28 @@ def cmd_digest(args) -> None:
                  f"{c['proposals']} proposals · client spent {c['client_spent']}"
                  + (f" · {p['connects']} Connects" if p.get("connects") else ""))
         kw = p.get("keyword")
-        not_saved = str(p.get("id")) in unsaved
-        missed += not_saved
-        repeat = args.no_dedupe and c["age_min"] >= CONFIG["repeat_after_min"]
         badge = (' <span style="background:#fff3cd;padding:1px 6px;border-radius:4px;font-size:12px">'
                  + e(p["niche"]) + "</span>") if p.get("niche") else ""
-        if not_saved:
-            badge += (' <span style="background:#fde2e2;padding:1px 6px;border-radius:4px;font-size:12px">'
-                      "not saved</span>")
-        if repeat:
-            badge += (' <span style="background:#eeeeee;padding:1px 6px;border-radius:4px;font-size:12px">'
-                      "may be a repeat</span>")
         rows.append(ROW.format(
             url=e(c["url"]), title=e(c["title"] or ""),
             niche=badge,
             facts=e(facts), why=e(p.get("why", "")), watch=e(p.get("watch_out", "none")),
             keyword=f'<div style="font-size:14px;color:#b00"><b>Required keyword:</b> {e(kw)}</div>' if kw else "",
         ))
-        plain.append(f"{c['title']}{' (NOT SAVED)' if not_saved else ''}{' (MAY BE A REPEAT)' if repeat else ''}\n{c['url']}\n{facts}\nWhy: {p.get('why','')}\n"
+        plain.append(f"{c['title']}\n{c['url']}\n{facts}\nWhy: {p.get('why','')}\n"
                      f"Watch out: {p.get('watch_out','none')}" + (f"\nKeyword: {kw}" if kw else ""))
     if not rows:
         print("NO_DIGEST (no valid picks)")
         return
     top = cands[str(picks[0]["id"])]["title"] or ""
     subject = f"Upwork: {len(rows)} fresh job{'s' if len(rows) > 1 else ''} - {top[:60]}"
-    if not missed:
-        lead = "Saved to your Upwork saved list."
-    elif missed == len(rows):
-        lead = ("NOT saved to your Upwork saved list: Upwork refused the saves this run. "
-                "Open the jobs from the links below.")
-    else:
-        lead = (f"{len(rows) - missed} of {len(rows)} saved to your Upwork saved list. Upwork refused the rest; "
-                "they are marked not saved, open them from their links.")
+    lead = "Ranked by fit, then freshness."
     body_html = ('<div style="font-family:Arial,sans-serif;max-width:640px">'
-                 f'<p style="font-size:14px;color:#555">{lead} Ranked by fit, then freshness.</p>'
+                 f'<p style="font-size:14px;color:#555">{lead}</p>'
                  '<table style="width:100%;border-collapse:collapse">' + "".join(rows) + "</table></div>")
     save(work("digest.json"), {"to": args.to.strip(), "subject": subject,
                                "htmlBody": body_html, "body": lead + "\n\n" + "\n\n".join(plain)})
-    print(f"DIGEST {len(rows)} jobs ({missed} not saved) -> {work('digest.json')}")
+    print(f"DIGEST {len(rows)} jobs -> {work('digest.json')}")
 
 
 def cmd_error(args) -> None:
@@ -320,7 +313,7 @@ def cmd_error(args) -> None:
     save(work("digest.json"), {
         "to": args.to.strip(), "subject": "Upwork job alerts: run FAILED",
         "htmlBody": f"<p>The job alert run could not complete:</p><p><b>{html.escape(msg)}</b></p>"
-                    "<p>No jobs were saved or alerted this run.</p>",
+                    "<p>No jobs were alerted this run.</p>",
         "body": f"The job alert run could not complete: {msg}"})
     print(f"ERROR_DIGEST -> {work('digest.json')}")
 
@@ -348,13 +341,11 @@ def main() -> None:
     st = sub.add_parser("start")
     st.add_argument("--cloud", action="store_true", help="refuse to run unless the cloud guard is active")
     st.add_argument("--window-min", type=int, help="look back this many minutes instead of the scheduled window")
-    sub.add_parser("filter")
+    fl = sub.add_parser("filter")
+    fl.add_argument("--sent-unread", action="store_true",
+                    help="the sent alert emails could not be read: skip what the previous run covered")
     d = sub.add_parser("digest")
     d.add_argument("--to", required=True)
-    d.add_argument("--not-saved", nargs="*", default=[], metavar="ID",
-                   help="pick ids whose save_job call failed (space or comma separated)")
-    d.add_argument("--no-dedupe", action="store_true",
-                   help="the saved list could not be read, so older picks may already have been alerted")
     e = sub.add_parser("error")
     e.add_argument("--to", required=True)
     e.add_argument("message")

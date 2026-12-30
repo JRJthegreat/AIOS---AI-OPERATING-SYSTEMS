@@ -1,6 +1,6 @@
 ---
 name: upwork-job-alerts
-description: Every 20 minutes during Jude's working hours, sweep Upwork for jobs posted in the last ~30 minutes that fit his filter, save the good ones to his Upwork saved list, and email him one short alert so he can apply while the job is fresh and Connects are cheap. Runs unattended (launchd locally, or a claude.ai scheduled task in the cloud); also run on demand when Jude asks for "fresh jobs" or "new Upwork jobs right now".
+description: Every 20 minutes during Jude's working hours, sweep Upwork for jobs posted in the last ~30 minutes that fit his filter and email him one short alert (email only, nothing is saved on Upwork) so he can apply while the job is fresh and Connects are cheap. Runs unattended (launchd locally, or a claude.ai scheduled task in the cloud); also run on demand when Jude asks for "fresh jobs" or "new Upwork jobs right now".
 ---
 
 # Upwork Job Alerts
@@ -12,7 +12,7 @@ the only two he applied to were found under 20 minutes old.
 
 **Division of labour.** `scripts/job_alerts.py` owns the freshness window, country rules, hourly
 floor, title blocklist, already-hired check, dedupe, email HTML and the recipient pin (`config.json`).
-Claude runs the searches, judges fit with the memory rules below, writes picks, saves, and emails.
+Claude runs the searches, judges fit with the memory rules below, writes picks, and emails.
 Claude never computes the window or the country rule itself.
 
 ## Safety (read first, applies to every run)
@@ -23,9 +23,10 @@ Claude never computes the window or the country rule itself.
   watch-out if it is otherwise a pick.
 - The only email this skill sends is the alert, to the notify address given in the run prompt. A hook
   (`scripts/guard_email.py`) blocks any other recipient (the address is pinned by hash in `config.json`).
-- The only Upwork write is `save_job action=save` for a job in this run's `candidates.json`
-  (`scripts/guard_save.py`). Never apply, message, hide, unsave, or call `manage_proposals`,
-  `send_message`, `confirm_*` or anything else that writes.
+- **Nothing is written to Upwork.** Never save, apply, message, hide, or call `save_job`, `manage_proposals`,
+  `send_message`, `confirm_*` or anything else that writes. Jude keeps his saved list for himself (Dec 30 2026:
+  alerts are "email only", the saves "messed up my save section").
+- Gmail reading is only for the past alert emails in step 2b.
 - Never ask questions; nobody is watching. If something is ambiguous, skip the job.
 
 ## Fit rules (from Jude's memory; the script already applied the hard ones)
@@ -62,17 +63,17 @@ borderline, include it and say why in `watch_out`. Never pad with off-lane jobs.
 ## Run
 
 Scratch dir: `.tmp/upwork_job_alerts/` (repo root). Freelancer org_uid `1318336437461753857`.
-Upwork's published limits: searches 15/min, 150/hour, 750/day; saves 4/min, 15/hour, 40/day (all reset on
+Upwork's published limits: searches 15/min, 150/hour, 750/day (reset on
 the clock, the day at 00:00 UTC). Send searches in batches of at most 6, then wait 30 seconds: if a call returns `SENSITIVE_RATE_LIMIT_EXCEEDED`, run
 `job_alerts.py wait <retry_after_seconds + 2>` and retry once.
-**Tool discipline (unattended runs are allowlisted):** write every file (raw/*.json, picks.json) with the
+**Tool discipline (unattended runs are allowlisted):** write every file (raw/*.json, sent.json, picks.json) with the
 **Write tool only**. Bash is allowed ONLY as `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py ...`
 with no `cd`, pipes, `&&`, heredocs or other commands; anything else is denied and nobody can approve it.
 Don't explore the scripts; this file tells you everything you need.
 
 1. `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py start` (add `--cloud` in a cloud run)
    Prints the mode, the window cutoff and one `LANE` line per search, each with its exact `action` and `params`.
-   `MODE CATCH-UP` is the first run of the day: it covers the ~9.5 hours since the last run of the night. If it prints `ABORT`, stop: send nothing, save nothing, and
+   `MODE CATCH-UP` is the first run of the day: it covers the ~9.5 hours since the last run of the night. If it prints `ABORT`, stop: send nothing and
    end with `RUN aborted: <the ABORT line>`.
 
 2. **Search.** For each `LANE` line, call `find_jobs` with that `action` and those `params` unchanged (results
@@ -87,14 +88,16 @@ Don't explore the scripts; this file tells you everything you need.
    The query lanes also match descriptions and skill tags, so expect junk in them; that is what step 4 is for.
    If every search fails (auth error, 401, tool missing), go to step 7 with the error.
 
+2b. **What was already sent (never send a job twice).** Only when `start` printed a `SENT_CHECK` line (cloud
+   runs keep no files between runs, and windows overlap by ~10 minutes). Call the Gmail connector's
+   `search_threads` with that `query` exactly as printed and `pageSize` 10. For every alert dated after the
+   SENT_CHECK time, call `get_thread` (plain text) and copy each `upwork.com/jobs/~02...` link into
+   `.tmp/upwork_job_alerts/sent.json`, a JSON list of strings. No such alert: write `[]`. Step 3 drops those jobs.
+   If the search or a read fails, retry once, then run step 3 with `--sent-unread`, which skips the part
+   of the window the previous run already covered.
+
 3. `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py filter`
    Prints the surviving candidates. If 0, end the run (no email): `RUN no candidates`.
-
-3b. **Dedupe against the saved list.** Cloud runs keep no files between runs, and runs overlap by ~10
-   minutes. Call `find_saved_jobs action=list` with `params {job_ids: [up to 10 candidate ids], limit: 10}`
-   (repeat for more than 10) and drop every candidate that comes back: it was already alerted.
-   If the call errors (PERMISSION or denied), skip this step once and carry on; do not retry. Then add
-   `--no-dedupe` to the digest command in step 6, which marks older picks as possible repeats.
 
 4. **Judge.** Apply the fit rules to every candidate from its title, skills and the description preview you saw
    in the search results. Job opens are scarce (Upwork blocks them for hours after a few dozen in 24 hours), so
@@ -116,14 +119,8 @@ Don't explore the scripts; this file tells you everything you need.
       "niche": "French / Taiwan / ... badge text, else omit", "connects": 18}]`
    No picks → end the run (no email): `RUN 0 picks from N candidates`.
 
-6. **Save and alert.**
-   - `save_job action=save` with `params {job_id}` for each pick in rank order, at most 4 a minute and 12 a run.
-     If a save returns `error_code: PERMISSION` or a rate limit, stop saving (the rest will fail too) and count
-     every pick not saved as failed. Never retry a failed save.
-   - `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py digest --to <notify address>`,
-     adding `--not-saved <id> <id> ...` with the ids of the picks that were not saved, and `--no-dedupe` if step
-     3b was skipped. The script
-     writes the truthful "saved / not saved" line itself.
+6. **Alert.**
+   - `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py digest --to <notify address>`
    - Send `digest.json` with `mcp__claude_ai_Gmail__send_message`: `to`, `subject`, `htmlBody`, `body`
      exactly as written (links are real `<a>` anchors in htmlBody). Never edit the digest by hand.
    - `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py record`
@@ -147,7 +144,7 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   repo's committed `.claude/settings.json` (matcher `mcp__.*` → `scripts/guard_cloud.py`), which only
   enforces in a cloud session (`CLAUDE_CODE_REMOTE`) that is marked as a job-alerts run: env
   `UPWORK_JOB_ALERTS_RUN=1`, or the marker `.tmp/upwork_job_alerts/cloud_run` that `start --cloud` writes.
-  In a marked run, MCP use is limited to Upwork reads/saves and Gmail sends to the pinned inbox. Since
+  In a marked run, MCP use is limited to Upwork job searches, Gmail sends to the pinned inbox, and reading past alert emails (search pinned to `sent_query`). Since
   Dec 2 2026 unmarked (interactive) cloud sessions are not guarded; before that the guard blocked every
   cloud session on this repo, e.g. reading Upwork messages. With the marker file alone, tool calls made
   before `start --cloud` are unguarded, so set `UPWORK_JOB_ALERTS_RUN=1` on the routines' environment
@@ -188,3 +185,6 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   5-pick cap; and the country list (20 of 66 jobs in five runs). Fixed with the catch-up run, the category and
   description lanes, and no cap. The window is now fixed at `start`, because a slow run used to push the oldest
   jobs out of it before `filter`.
+- (Dec 30 2026) Saving picks to the Upwork saved list was removed: it cluttered Jude's own list, and the list was
+  unreadable at night, which let repeats through. The sent alert emails are now the record of what he has seen.
+  The Nov 23 and Nov 24 notes on saves are history; the block they describe still applies to job opens.

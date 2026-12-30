@@ -8,7 +8,8 @@
     "last_run_utc": "21:45",
     "note": "A run starting between from and until (15:00-15:25 Taipei) covers everything since last_run the evening before."
   },
-  "repeat_after_min": 18,
+  "sent_query": "in:sent subject:Upwork subject:fresh newer_than:1d",
+  "overlap_min": 12,
   "hourly_floor": 0,
   "lanes": [
     {
