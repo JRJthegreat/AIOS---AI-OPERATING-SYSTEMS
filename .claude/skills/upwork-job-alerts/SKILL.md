@@ -41,7 +41,8 @@ For each remaining candidate, PICK it only if all of these hold:
   GTM engineering (Clay, cold email, lead gen systems); AI video/ad SYSTEMS (not one-off edits);
   Claude Code coaching or setup.
 - **Not:** pure infra/DevOps (Kubernetes, Terraform, server admin), one-off creative edits, page-builder
-  gigs (Wix, Elementor, Squarespace), tiny one-feature fixes under ~$100 from weak clients, roles hiring only from
+  gigs (Wix, Elementor, Squarespace), iOS / Android / mobile app builds (Jude, Dec 30 2026: "leave them out for now"; a web app
+  that also has a mobile side is still fine), tiny one-feature fixes under ~$100 from weak clients, roles hiring only from
   a region Jude isn't in (e.g. "Latin America only"), commission-only sales.
 - **Client:** never skip a job on client history; whether a client will pay is Jude's call (Nov 20
   2026: "those are not yours to judge"). New client, tiny spend across many posts, low rating, 1-star
