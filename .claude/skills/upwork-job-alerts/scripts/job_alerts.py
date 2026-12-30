@@ -6,11 +6,13 @@ Claude runs the Upwork searches and judges fit; this script owns everything that
 the freshness window, the country allowlist, the hourly floor, dedupe, the email
 HTML, and the recipient pin.
 
-  job_alerts.py start                       clear last run's scratch, print the lanes + window
-  job_alerts.py filter [--window-min 40]    merge .tmp/upwork_job_alerts/raw/*.json -> candidates.json
-  job_alerts.py digest --to ADDRESS [--not-saved ID ...]
+  job_alerts.py start [--window-min N]      clear last run's scratch, fix this run's window (run.json),
+                                            print the lanes. The first run of the day is a catch-up.
+  job_alerts.py filter                      merge .tmp/upwork_job_alerts/raw/*.json -> candidates.json
+  job_alerts.py digest --to ADDRESS [--not-saved ID ...] [--no-dedupe]
                                             picks.json + candidates.json -> digest.json (email payload);
-                                            --not-saved lists picks whose save_job call failed
+                                            --not-saved lists picks whose save_job call failed;
+                                            --no-dedupe marks older picks as possible repeats
   job_alerts.py error --to ADDRESS "msg"    digest.json for a failed run (Upwork unreachable, etc.)
   job_alerts.py record                      add this run's picks to seen.json (local runs only)
   job_alerts.py wait SECONDS                sleep (max 60) after a find_jobs rate-limit error
@@ -104,6 +106,34 @@ def blocked_title(title: str):
     return None
 
 
+def hired_out(job) -> bool:
+    """True once the post has hired as many people as it asked for."""
+    try:
+        hired = int((job.get("job_activity") or {}).get("total_hired") or 0)
+        wanted = int(job.get("freelancers_to_hire") or 1)
+    except (TypeError, ValueError):
+        return False
+    return hired >= max(wanted, 1)
+
+
+def run_window(start: datetime, window_min=None):
+    """(cutoff, is_catch_up) for a run starting at `start` (UTC).
+
+    An explicit window wins. Otherwise the first run of the day reaches back to the last run of the
+    night before, so jobs posted while nothing was running are still checked once."""
+    if window_min:
+        return start - timedelta(minutes=window_min), False
+    cu = CONFIG["catch_up"]
+    if cu["from_utc"] <= start.strftime("%H:%M") < cu["until_utc"]:
+        h, m = map(int, cu["last_run_utc"].split(":"))
+        last = start.replace(hour=h, minute=m, second=0, microsecond=0)
+        if last >= start:
+            last -= timedelta(days=1)
+        # overlap a little, as every other run does
+        return last - timedelta(minutes=10), True
+    return start - timedelta(minutes=CONFIG["window_min"]), False
+
+
 # ---------- commands ----------
 
 def cmd_start(args) -> None:
@@ -119,20 +149,31 @@ def cmd_start(args) -> None:
     for name in ("raw", ):
         for f in glob.glob(work(name, "*.json")):
             os.remove(f)
-    for f in ("candidates.json", "picks.json", "digest.json"):
+    for f in ("candidates.json", "picks.json", "digest.json", "run.json"):
         p = work(f)
         if os.path.exists(p):
             os.remove(p)
     os.makedirs(work("raw"), exist_ok=True)
-    cutoff = now() - timedelta(minutes=CONFIG["window_min"])
-    print(f"WINDOW published after {cutoff.strftime('%Y-%m-%dT%H:%M:%SZ')} ({CONFIG['window_min']} min)")
-    print("LANES " + json.dumps(CONFIG["lanes"], ensure_ascii=False))
+    start = now()
+    cutoff, catch_up = run_window(start, args.window_min)
+    stamp = cutoff.strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(work("run.json"), {"start": start.isoformat(), "cutoff": cutoff.isoformat(), "catch_up": catch_up})
+    print(f"MODE {'CATCH-UP' if catch_up else 'NORMAL'}")
+    print(f"WINDOW published after {stamp} ({int((start - cutoff).total_seconds() // 60)} min)")
+    lanes = list(CONFIG["lanes"])
+    if catch_up:
+        lanes += [dict(l, params=dict(l["params"], from_date=stamp)) for l in CONFIG["catch_up_lanes"]]
+    for lane in lanes:
+        print(f"LANE {lane['name']} action={lane.get('action', 'search')} "
+              f"params={json.dumps(lane['params'], ensure_ascii=False)}")
     print(f"SCRATCH {work()}")
 
 
 def cmd_filter(args) -> None:
-    window = args.window_min or CONFIG["window_min"]
-    cutoff = now() - timedelta(minutes=window)
+    # The window is fixed when the run starts, so a slow run cannot push jobs out of it.
+    cutoff = parse_ts(load(work("run.json"), {}).get("cutoff"))
+    if cutoff is None:
+        sys.exit("no run.json: run `job_alerts.py start` first")
     seen = set(load(work("seen.json"), {}).keys())
     jobs = {}
     for path in sorted(glob.glob(work("raw", "*.json"))):
@@ -160,6 +201,9 @@ def cmd_filter(args) -> None:
         if j.get("applied"):
             drop("already applied")
             continue
+        if hired_out(j):
+            drop("already hired")
+            continue
         client = j.get("client") or {}
         cok = country_ok(client.get("country"))
         if cok is False:
@@ -186,7 +230,8 @@ def cmd_filter(args) -> None:
             "client_jobs_posted": client.get("total_posted_jobs"),
             "job_type": j.get("job_type"),
             "budget": j.get("budget") or "not posted",
-            "proposals": j.get("proposal_count"),
+            "proposals": j.get("proposal_count") if j.get("proposal_count") is not None
+            else (j.get("proposals_tier") or "unknown"),
             "interviewing": act.get("invited_to_interview"),
             "hired": act.get("total_hired"),
             "skills": (j.get("skills") or [])[:8],
@@ -230,18 +275,22 @@ def cmd_digest(args) -> None:
         kw = p.get("keyword")
         not_saved = str(p.get("id")) in unsaved
         missed += not_saved
+        repeat = args.no_dedupe and c["age_min"] >= CONFIG["repeat_after_min"]
         badge = (' <span style="background:#fff3cd;padding:1px 6px;border-radius:4px;font-size:12px">'
                  + e(p["niche"]) + "</span>") if p.get("niche") else ""
         if not_saved:
             badge += (' <span style="background:#fde2e2;padding:1px 6px;border-radius:4px;font-size:12px">'
                       "not saved</span>")
+        if repeat:
+            badge += (' <span style="background:#eeeeee;padding:1px 6px;border-radius:4px;font-size:12px">'
+                      "may be a repeat</span>")
         rows.append(ROW.format(
             url=e(c["url"]), title=e(c["title"] or ""),
             niche=badge,
             facts=e(facts), why=e(p.get("why", "")), watch=e(p.get("watch_out", "none")),
             keyword=f'<div style="font-size:14px;color:#b00"><b>Required keyword:</b> {e(kw)}</div>' if kw else "",
         ))
-        plain.append(f"{c['title']}{' (NOT SAVED)' if not_saved else ''}\n{c['url']}\n{facts}\nWhy: {p.get('why','')}\n"
+        plain.append(f"{c['title']}{' (NOT SAVED)' if not_saved else ''}{' (MAY BE A REPEAT)' if repeat else ''}\n{c['url']}\n{facts}\nWhy: {p.get('why','')}\n"
                      f"Watch out: {p.get('watch_out','none')}" + (f"\nKeyword: {kw}" if kw else ""))
     if not rows:
         print("NO_DIGEST (no valid picks)")
@@ -298,12 +347,14 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("start")
     st.add_argument("--cloud", action="store_true", help="refuse to run unless the cloud guard is active")
-    f = sub.add_parser("filter")
-    f.add_argument("--window-min", type=int)
+    st.add_argument("--window-min", type=int, help="look back this many minutes instead of the scheduled window")
+    sub.add_parser("filter")
     d = sub.add_parser("digest")
     d.add_argument("--to", required=True)
     d.add_argument("--not-saved", nargs="*", default=[], metavar="ID",
                    help="pick ids whose save_job call failed (space or comma separated)")
+    d.add_argument("--no-dedupe", action="store_true",
+                   help="the saved list could not be read, so older picks may already have been alerted")
     e = sub.add_parser("error")
     e.add_argument("--to", required=True)
     e.add_argument("message")

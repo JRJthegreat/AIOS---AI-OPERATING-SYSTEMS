@@ -1,17 +1,17 @@
 ---
 name: upwork-job-alerts
-description: Every 30 minutes during Jude's working hours, sweep Upwork for jobs posted in the last ~40 minutes that fit his filter, save the good ones to his Upwork saved list, and email him one short alert so he can apply while the job is fresh and Connects are cheap. Runs unattended (launchd locally, or a claude.ai scheduled task in the cloud); also run on demand when Jude asks for "fresh jobs" or "new Upwork jobs right now".
+description: Every 20 minutes during Jude's working hours, sweep Upwork for jobs posted in the last ~30 minutes that fit his filter, save the good ones to his Upwork saved list, and email him one short alert so he can apply while the job is fresh and Connects are cheap. Runs unattended (launchd locally, or a claude.ai scheduled task in the cloud); also run on demand when Jude asks for "fresh jobs" or "new Upwork jobs right now".
 ---
 
 # Upwork Job Alerts
 
 **Why this exists (Jude, Nov 18 2026).** Jobs older than ~1 to 2 hours already need 100+ Connects for a
-top boosted slot, so a once-a-day batch session wastes good fits. Instead, a short sweep every 30
-minutes surfaces 0 to 3 fresh jobs, he gets an email, and he applies on the spot. Of one day's saves,
+top boosted slot, so a once-a-day batch session wastes good fits. Instead, a short sweep every 20
+minutes surfaces every fresh job that fits, he gets an email, and he applies on the spot. Of one day's saves,
 the only two he applied to were found under 20 minutes old.
 
 **Division of labour.** `scripts/job_alerts.py` owns the freshness window, country rules, hourly
-floor, title blocklist, dedupe, email HTML and the recipient pin (`config.json`).
+floor, title blocklist, already-hired check, dedupe, email HTML and the recipient pin (`config.json`).
 Claude runs the searches, judges fit with the memory rules below, writes picks, saves, and emails.
 Claude never computes the window or the country rule itself.
 
@@ -30,35 +30,39 @@ Claude never computes the window or the country rule itself.
 
 ## Fit rules (from Jude's memory; the script already applied the hard ones)
 
-The script already dropped: outside the window, already alerted, applied, blocklisted countries,
+The script already dropped: outside the window, already alerted, applied, already hired, blocklisted countries,
 off-lane titles (VA, video editor, data entry, ...).
 For each remaining candidate, PICK it only if all of these hold:
 
 - **Lane:** AI agents / LLM apps / Claude / RAG / voice agents; n8n, Make, Zapier, Power Automate and
   other workflow or process automation; API and CRM integrations (GoHighLevel, HubSpot, Airtable, Odoo,
-  Salesforce...); full-stack / Next.js / web app builds; enterprise stacks (Azure, AWS, Power Platform);
+  Salesforce...); full-stack / Next.js / web app builds, dashboards, client portals, SaaS and MVPs;
+  Shopify development (stores, apps, automation); game development, above all when it is built with AI; enterprise stacks (Azure, AWS, Power Platform);
   GTM engineering (Clay, cold email, lead gen systems); AI video/ad SYSTEMS (not one-off edits);
   Claude Code coaching or setup.
 - **Not:** pure infra/DevOps (Kubernetes, Terraform, server admin), one-off creative edits, page-builder
-  or Shopify-theme gigs, tiny one-feature fixes under ~$100 from weak clients, roles hiring only from
+  gigs (Wix, Elementor, Squarespace), tiny one-feature fixes under ~$100 from weak clients, roles hiring only from
   a region Jude isn't in (e.g. "Latin America only"), commission-only sales.
 - **Client:** never skip a job on client history; whether a client will pay is Jude's call (Nov 20
   2026: "those are not yours to judge"). New client, tiny spend across many posts, low rating, 1-star
   reviews, people already interviewing: put the plain facts in `watch_out` (spend, rating, hire rate,
-  what the low reviews said, interview count), never a verdict. The only client-side skips are
-  `totalHired` > 0. **Posted rate is never a skip reason (Jude, Dec 1 2026: someone he knows closed a $40K job
+  what the low reviews said, interview count), never a verdict. The only client-side skip is a
+  post that has already hired. **Posted rate is never a skip reason (Jude, Dec 1 2026: someone he knows closed a $40K job
   first posted at $10/hr); `hourly_floor` is 0. Put a low rate in `watch_out` as a fact, nothing more.**
 - **Country unverified** (flagged by the script): judge from the name; skip anything in India,
   Pakistan, Bangladesh, Ukraine, Africa except South Africa, Latin America incl. Mexico, or Asia outside
   SG/HK/TW/MY/TH/JP/KR/CN. French overseas territories (Reunion etc.) count as France.
 
 **Rank** picks: niche edge first (French-language or bilingual posts, Taiwan/Chinese market, Odoo or
-ERP plus automation), then strongest fit, then freshest. At most 5 picks per run; quality over count.
+ERP plus automation), then strongest fit, then freshest. **There is no limit on picks (Jude, Dec 30 2026: "as many as
+possible, as many fit").** Every candidate that passes the fit rules is a pick; when one is in his lane but
+borderline, include it and say why in `watch_out`. Never pad with off-lane jobs.
 
 ## Run
 
 Scratch dir: `.tmp/upwork_job_alerts/` (repo root). Freelancer org_uid `1318336437461753857`.
-The `find_jobs` tool allows ~12 calls/min: if a call returns `SENSITIVE_RATE_LIMIT_EXCEEDED`, run
+Upwork's published limits: searches 15/min, 150/hour, 750/day; saves 4/min, 15/hour, 40/day (all reset on
+the clock, the day at 00:00 UTC). Send searches in batches of at most 6, then wait 30 seconds: if a call returns `SENSITIVE_RATE_LIMIT_EXCEEDED`, run
 `job_alerts.py wait <retry_after_seconds + 2>` and retry once.
 **Tool discipline (unattended runs are allowlisted):** write every file (raw/*.json, picks.json) with the
 **Write tool only**. Bash is allowed ONLY as `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py ...`
@@ -66,14 +70,20 @@ with no `cd`, pipes, `&&`, heredocs or other commands; anything else is denied a
 Don't explore the scripts; this file tells you everything you need.
 
 1. `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py start` (add `--cloud` in a cloud run)
-   Prints the window cutoff and the lanes. If it prints `ABORT`, stop: send nothing, save nothing, and
+   Prints the mode, the window cutoff and one `LANE` line per search, each with its exact `action` and `params`.
+   `MODE CATCH-UP` is the first run of the day: it covers the ~9.5 hours since the last run of the night. If it prints `ABORT`, stop: send nothing, save nothing, and
    end with `RUN aborted: <the ABORT line>`.
 
-2. **Search.** For each lane: `find_jobs action=search` with `params {title: <lane>, limit: 10}`
-   (newest first). Write the result's `jobs` array to `.tmp/upwork_job_alerts/raw/<lane>.json`, keeping
-   per job only: `id, title, published_date, created_date, client, budget, job_type, proposal_count,
-   job_activity, applied, skills, description_snippet`. If all 10 jobs of a lane are inside the window,
-   fetch one more page (`cursor` = the response's `next_cursor`) into `raw/<lane>_2.json`.
+2. **Search.** For each `LANE` line, call `find_jobs` with that `action` and those `params` unchanged (results
+   are newest first). Keep only jobs published after the window cutoff and write them to
+   `.tmp/upwork_job_alerts/raw/<lane>.json`, with per job only: `id, title, published_date, created_date, client,
+   budget, job_type, proposal_count, proposals_tier, job_activity, freelancers_to_hire, applied, skills`.
+   Leave out a job you already wrote for another lane, and write no file for a lane with nothing in the window.
+   **Paging:** if every job on a page is inside the window, fetch the next page (same params plus `cursor` = the
+   response's `next_cursor`) into `raw/<lane>_2.json` and so on, until a page reaches past the cutoff. Stop at 4
+   pages per lane in a normal run. In the catch-up, stop at 15 pages for `software` and 4 for any other lane. If a
+   lane hits its stop with jobs still in the window, say so in the RUN line.
+   The query lanes also match descriptions and skill tags, so expect junk in them; that is what step 4 is for.
    If every search fails (auth error, 401, tool missing), go to step 7 with the error.
 
 3. `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py filter`
@@ -82,12 +92,16 @@ Don't explore the scripts; this file tells you everything you need.
 3b. **Dedupe against the saved list.** Cloud runs keep no files between runs, and runs overlap by ~10
    minutes. Call `find_saved_jobs action=list` with `params {job_ids: [up to 10 candidate ids], limit: 10}`
    (repeat for more than 10) and drop every candidate that comes back: it was already alerted.
-   If the call errors (PERMISSION or denied), skip this step once and carry on; do not retry.
+   If the call errors (PERMISSION or denied), skip this step once and carry on; do not retry. Then add
+   `--no-dedupe` to the digest command in step 6, which marks older picks as possible repeats.
 
-4. **Judge.** Apply the fit rules. For each likely pick, call `find_jobs action=get` (id) to read the
-   full post and `client_record`: check hires already made (`totalHired` > 0 means skip), the
-   preferred qualifications, the required keyword or phrase (often near the bottom: "start your
-   proposal with X"), screening questions, and `connects_cost`.
+4. **Judge.** Apply the fit rules to every candidate from its title, skills and the description preview you saw
+   in the search results. Job opens are scarce (Upwork blocks them for hours after a few dozen in 24 hours), so
+   call `find_jobs action=get` (id) for **at most 2 jobs per run, 5 in the catch-up**: the strongest picks, or
+   ones the preview leaves unclear. From the full post take the hires already made, the preferred qualifications,
+   the required keyword or phrase (often near the bottom: "start your proposal with X"), screening questions and
+   `connects_cost`. A pick you did not open gets "full post not read: check for a required opener" at the end of
+   its `watch_out`.
    **If a `get` returns `error_code: PERMISSION`** ("can't be opened right now"), Upwork has blocked
    job opens on the account for hours, not seconds. Do not wait, do not retry, and do not open any
    other job this run: every extra call lengthens the block. Judge the remaining candidates from the
@@ -102,11 +116,12 @@ Don't explore the scripts; this file tells you everything you need.
    No picks → end the run (no email): `RUN 0 picks from N candidates`.
 
 6. **Save and alert.**
-   - `save_job action=save` with `params {job_id}` for each pick. If a save returns
-     `error_code: PERMISSION`, stop saving (the rest will fail too, same block as step 4) and count
+   - `save_job action=save` with `params {job_id}` for each pick in rank order, at most 4 a minute and 12 a run.
+     If a save returns `error_code: PERMISSION` or a rate limit, stop saving (the rest will fail too) and count
      every pick not saved as failed. Never retry a failed save.
    - `python3 .claude/skills/upwork-job-alerts/scripts/job_alerts.py digest --to <notify address>`,
-     adding `--not-saved <id> <id> ...` with the ids of the picks that were not saved. The script
+     adding `--not-saved <id> <id> ...` with the ids of the picks that were not saved, and `--no-dedupe` if step
+     3b was skipped. The script
      writes the truthful "saved / not saved" line itself.
    - Send `digest.json` with `mcp__claude_ai_Gmail__send_message`: `to`, `subject`, `htmlBody`, `body`
      exactly as written (links are real `<a>` anchors in htmlBody). Never edit the digest by hand.
@@ -121,11 +136,12 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
 ## Setup
 
 - **Local (launchd):** `scripts/run.sh`, launched by `~/Library/LaunchAgents/com.nexam.upwork-job-alerts.plist`
-  at :07 and :37 past each hour, 15:00 to 05:37 Taipei time (off 06:00, back on 15:00). Logs: `~/Library/Logs/upwork-job-alerts/`.
+  at :07 and :37 past each hour, 15:00 to 05:37 Taipei time (off 06:00, back on 15:00). Disabled since the cloud
+  routines went live; if it ever comes back it needs the 20-minute schedule below. Logs: `~/Library/Logs/upwork-job-alerts/`.
   The notify address lives in `~/.config/upwork-job-alerts/notify_email` (not in the public repo).
   Only runs while the Mac is awake.
-- **Cloud (claude.ai routines):** two routines, crons `7 7-21 * * *` and `37 7-21 * * *` (UTC = 15:07 to
-  05:37 Taipei), each using the account's claude.ai connectors (Upwork custom connector + Gmail). The
+- **Cloud (claude.ai routines):** three routines (a routine can fire at most hourly), crons `7 7-21 * * *`,
+  `27 7-21 * * *` and `47 7-21 * * *` (UTC = 15:07 to 05:47 Taipei), each using the account's claude.ai connectors (Upwork custom connector + Gmail). The
   routine prompt carries the notify address and tells the run to use `start --cloud`. The guard is the
   repo's committed `.claude/settings.json` (matcher `mcp__.*` → `scripts/guard_cloud.py`), which only
   enforces in a cloud session (`CLAUDE_CODE_REMOTE`) that is marked as a job-alerts run: env
@@ -137,12 +153,18 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   if they have one of their own (not on an environment interactive sessions share). Routines clone GitHub, so changes
   here only reach them after a push. Debug with RemoteTrigger `list_runs` / `get_run_log`.
   When the cloud routines are live, the local launchd job is unloaded so alerts aren't doubled.
-- **Tuning:** window, floor, lanes, blocklists are all in `config.json`. There is no proposal cap (removed Nov 20 2026 with the
-  Clawdbot/OpenClaw lanes, on Jude's instruction; proposal count is shown, never a filter). 20 lanes since Nov 20 2026
-  (Jude: no n8n lane, use his broad saved-search terms instead). Search is title-only with ANDed words,
-  so his boolean feeds can't be passed as-is; each lane is one term that catches titles the others miss.
-  That is ~30 runs x ~25 calls = ~750 calls/day; the Sep 3 2026 search restriction followed a ~150-call
-  burst sweep. If Upwork restricts search again, trim the lanes that keep returning nothing in-window.
+- **Tuning:** window, catch-up, floor, lanes and blocklists are all in `config.json`. There is no proposal cap
+  (removed Nov 20 2026 on Jude's instruction; proposal count is shown, never a filter).
+- **Lanes (Dec 30 2026, Jude: "way more keywords", and not only the title).** `software` takes every new post in
+  Upwork's Web, Mobile & Software Dev category with no keyword at all (measured: 400 posts in 35 hours, about 11
+  an hour), so games, Shopify, dashboards and portals are caught however they are worded. The other lanes catch
+  the same work filed under other categories: AI and automation by title, the rest by boolean `query` with
+  `sort: recency`, which reads title, description and skills. `title` does not accept OR; `query` does. To add a
+  keyword, add it to the `query` of the lane it belongs with: that costs no extra search.
+- **Search budget:** 750 a day. 11 lanes x 45 runs = 495, plus paging, the catch-up and up to 2 job opens a run
+  (Upwork may count those as searches) comes to roughly 650. A new lane costs 45 a day, so extend a query
+  instead. Upwork's limits page also says not to build automations that check "every few minutes": do not go
+  below 20 minutes.
 
 ## Lessons
 
@@ -160,3 +182,8 @@ End with one line: `RUN <picks> picks / <candidates> candidates / <searches> sea
   saves every 30 minutes were refused from 13:25 UTC through about 23:55 UTC on Nov 23, and the first
   one after midnight UTC (00:29) went through, as did 15 saves in a row. So once the block starts,
   nothing clears it before 08:00 Taipei; the lever is using fewer calls per day, not waiting an hour.
+- (Dec 30 2026) Jude kept seeing jobs on Upwork that were never alerted. Causes, from the run logs: nothing ran
+  between 05:40 and 15:00 Taipei and those jobs were never looked at later; lanes matched only the title; the
+  5-pick cap; and the country list (20 of 66 jobs in five runs). Fixed with the catch-up run, the category and
+  description lanes, and no cap. The window is now fixed at `start`, because a slow run used to push the oldest
+  jobs out of it before `filter`.

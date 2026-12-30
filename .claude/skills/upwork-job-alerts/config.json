@@ -1,69 +1,123 @@
 {
   "_note": "Jude's Upwork job filter. Source of truth for rules: memory feedback_upwork_job_search_criteria + feedback_niche_french_jobs. Ukraine, India, Latin America (incl. Mexico), Africa except South Africa and unlisted Asia are OUT by omission. country_allow passes; country_block drops; anything else is kept and flagged for Claude to judge.",
-  "window_min": 40,
+  "window_min": 30,
+  "_note_window": "Runs are 20 min apart; 30 leaves slack for a late start. The first run of the day looks back to the last run of the night instead (catch_up).",
+  "catch_up": {
+    "from_utc": "07:00",
+    "until_utc": "07:25",
+    "last_run_utc": "21:45",
+    "note": "A run starting between from and until (15:00-15:25 Taipei) covers everything since last_run the evening before."
+  },
+  "repeat_after_min": 18,
   "hourly_floor": 0,
   "lanes": [
     {
-      "title": "AI"
+      "name": "software",
+      "note": "EVERY new software job, no keyword: web, mobile, full stack, games, Shopify, dashboards, portals",
+      "params": {
+        "category": "Web, Mobile & Software Dev",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "automation"
+      "name": "title_ai",
+      "note": "AI in the title, any category",
+      "params": {
+        "title": "AI",
+        "limit": 10
+      }
     },
     {
-      "title": "developer"
+      "name": "title_automation",
+      "note": "automation in the title, any category",
+      "params": {
+        "title": "automation",
+        "limit": 10
+      }
     },
     {
-      "title": "agent"
+      "name": "automation_tools",
+      "note": "title + description",
+      "params": {
+        "query": "n8n OR Zapier OR \"Make.com\" OR Airtable OR \"workflow automation\" OR \"process automation\" OR \"Power Automate\" OR \"Power Platform\" OR \"API integration\" OR webhook",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "chatbot"
+      "name": "ai_dev",
+      "note": "title + description",
+      "params": {
+        "query": "\"AI agent\" OR \"AI agents\" OR chatbot OR LLM OR RAG OR OpenAI OR Claude OR \"Claude Code\" OR \"voice agent\" OR Vapi OR Retell OR \"AI developer\" OR \"AI engineer\" OR MCP OR \"vibe coding\" OR Lovable",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "Claude"
+      "name": "crm_erp",
+      "note": "title + description",
+      "params": {
+        "query": "CRM OR HubSpot OR GoHighLevel OR Salesforce OR Pipedrive OR Zoho OR Odoo OR \"Monday.com\" OR ClickUp OR Notion OR ServiceTitan OR ERP",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "integration"
+      "name": "gtm",
+      "note": "title + description; kept narrow, 'lead generation' alone returned only ads and sales roles",
+      "params": {
+        "query": "\"GTM engineer\" OR \"GTM engineering\" OR \"go-to-market engineer\" OR \"Clay.com\" OR \"cold email\" OR Smartlead OR \"Instantly.ai\" OR \"Apollo.io\" OR \"outreach automation\" OR \"lead generation system\" OR \"web scraping\" OR Apify",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "CRM"
+      "name": "apps",
+      "note": "title + description",
+      "params": {
+        "query": "dashboard OR \"client portal\" OR \"customer portal\" OR \"web app\" OR \"web application\" OR SaaS OR MVP OR \"internal tool\" OR \"full stack\" OR \"web developer\" OR \"web development\"",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "HubSpot"
+      "name": "shopify_games",
+      "note": "title + description",
+      "params": {
+        "query": "\"Shopify developer\" OR \"Shopify app\" OR \"Shopify expert\" OR \"Shopify automation\" OR \"game development\" OR \"game developer\" OR \"AI game\" OR \"Unity developer\" OR Roblox",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "GoHighLevel"
+      "name": "stack",
+      "note": "title + description",
+      "params": {
+        "query": "\"Next.js\" OR React OR \"Python developer\" OR Supabase OR Vercel OR AWS OR Azure OR \"Node.js\"",
+        "sort": "recency",
+        "limit": 10
+      }
     },
     {
-      "title": "Zapier"
-    },
+      "name": "french",
+      "note": "title + description",
+      "params": {
+        "query": "automatisation OR développeur OR \"agent IA\" OR \"intelligence artificielle\" OR \"application web\" OR \"site web\"",
+        "sort": "recency",
+        "limit": 10
+      }
+    }
+  ],
+  "catch_up_lanes": [
     {
-      "title": "Make.com"
-    },
-    {
-      "title": "full stack"
-    },
-    {
-      "title": "Power Automate"
-    },
-    {
-      "title": "AWS"
-    },
-    {
-      "title": "Azure"
-    },
-    {
-      "title": "Supabase"
-    },
-    {
-      "title": "Vercel"
-    },
-    {
-      "title": "IA",
-      "note": "French lane"
-    },
-    {
-      "title": "automatisation",
-      "note": "French lane"
+      "name": "most_recent",
+      "note": "Upwork's own Most Recent feed for Jude's profile; catch-up run only",
+      "action": "smart_search",
+      "params": {
+        "mode": "most_recent",
+        "limit": 10
+      }
     }
   ],
   "title_block": [
